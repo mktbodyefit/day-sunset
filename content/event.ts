@@ -1,0 +1,89 @@
+/**
+ * ARQUIVO CENTRAL DE CONTEÚDO — Body&Fit Day Sunset
+ * ------------------------------------------------------------------
+ * Tudo que a equipe precisa editar no dia a dia está aqui.
+ * Nenhum componente contém texto comercial fixo.
+ *
+ * REGRA IMPORTANTE:
+ * Campos vazios ("") são tratados como "ainda não divulgado" e a
+ * interface se adapta sozinha — nada de placeholder feio na página.
+ * Só preencha quando a informação estiver confirmada.
+ */
+
+export const eventData = {
+  /* ---------------- Identidade do evento ---------------- */
+  name: "Body&Fit Day Sunset",
+  nameLines: ["Body&Fit", "Day Sunset"] as const,
+  concept: "Experiência, conexão e bem-estar.",
+  tagline: "Faça do movimento um estilo de vida.",
+  description:
+    "Uma tarde de movimento, conexão, autocuidado e experiências à beira do lago.",
+
+  /* ---------------- Data, horário e local ---------------- */
+  date: "23 de agosto",
+  dateShort: "23.08",
+  time: "14h às 18h",
+  city: "Brasília",
+  state: "DF",
+
+  /** Data e hora em formato ISO — usados nos dados estruturados (SEO).
+   *  Ajuste o ano/fuso caso a edição mude. */
+  startISO: "2026-08-23T14:00:00-03:00",
+  endISO: "2026-08-23T18:00:00-03:00",
+
+  /** Nome do espaço. Deixe "" enquanto não for divulgado publicamente. */
+  venueName: "Garten Haus Café Colonial",
+  /** Descrição curta do espaço (essa já é pública, veio da proposta). */
+  venueShort: "Casa à beira do lago",
+  /** Endereço completo. Preencha para liberar mapa e texto público. */
+  address:
+    "SMLN ML4 Conjunto 2 Trecho 4 Lote 8 - Plano Piloto, Brasília - DF, 71540-044",
+  /** Link do Google Maps (opcional — gerado a partir do endereço se vazio). */
+  mapsUrl: "https://maps.app.goo.gl/YvrTkgFchU3z77nB8",
+  /** Coordenadas opcionais. Se null, o mapa geocodifica o `address`. */
+  venueLat: -15.739252,
+  venueLng: -47.835913,
+
+  /* ---------------- Comercial ---------------- */
+  /** Ex.: "R$ 290" — deixe "" enquanto o valor não estiver definido. */
+  ticketPrice: "",
+  /** Ex.: "12x de R$ 29" — opcional. */
+  ticketInstallments: "",
+  /** Ex.: "120 vagas" — deixe "" se ainda não definido. */
+  availableSpots: "",
+  /** Checkout externo (Sympla, Hotmart, etc.). Se preenchido e
+   *  registrationMode = "external", os CTAs apontam para cá. */
+  ticketUrl: "",
+
+  /* ---------------- Contato e redes ---------------- */
+  /** Deixe "" até o número oficial ser confirmado — a UI oculta o WhatsApp. */
+  whatsappUrl: "",
+  whatsappLabel: "",
+  instagramUrl: "https://www.instagram.com/bodyefitoficial/",
+  instagramHandle: "@bodyefitoficial",
+  /** Deixe "" enquanto o e-mail oficial não for divulgado. */
+  email: "",
+
+  /* ---------------- Comportamento da página ---------------- */
+  /** "form"     → captura intenção na LP; concierge confirma e solicita pagamento
+   *  "external" → CTAs levam para ticketUrl (plataforma externa) */
+  registrationMode: "form" as "form" | "external",
+
+  /** Campos opcionais do formulário. CPF é obrigatório (bloqueia duplicados). */
+  formFields: {
+    cpf: true,
+    birthdate: true,
+    instagram: true,
+  },
+
+  /* ---------------- SEO ---------------- */
+  siteUrl: "https://bodyfitdaysunset.com.br",
+  seoTitle: "Body&Fit Day Sunset | Experiência, conexão e bem-estar",
+  seoDescription:
+    "Uma tarde de movimento, autocuidado, conexão e experiências à beira do lago. Conheça o Body&Fit Day Sunset.",
+};
+
+/** Texto de apoio quando o endereço ainda não é público. */
+export const addressFallback = "Endereço completo divulgado em breve.";
+
+export type EventData = typeof eventData;

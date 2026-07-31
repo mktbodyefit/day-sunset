@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   BODY&FIT DAY SUNSET — sistema visual
+   Cores extraídas do manual de identidade oficial (IDV.pdf)
+   ========================================================================== */
+
+@theme {
+  /* Marca */
+  --color-pink: #e588a0;
+  --color-pink-deep: #d1698c;
+  --color-pink-soft: #f2c4d3;
+  --color-pink-mist: #f9e7ee;
+  --color-cappuccino: #b79d87;
+  --color-brown: #9d7762;
+
+  /* Fundos */
+  --color-offwhite: #f5e8db;
+  --color-sand: #f5efe7;
+  --color-cream: #fbf5ee;
+  --color-shell: #fffaf4;
+
+  /* Texto */
+  --color-ink: #382f2b;
+  --color-muted: #6f625c;
+
+  /* Tipografia */
+  --font-display: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Ritmo */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* compensa o header fixo + Dynamic Island */
+    scroll-padding-top: calc(5.5rem + env(safe-area-inset-top, 0px));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    min-height: 100dvh;
+    min-height: 100svh;
+  }
+
+  /* Evita zoom iOS em foco; touch confortável estilo app */
+  input,
+  select,
+  textarea,
+  button {
+    font-size: 16px;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-shell);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pink-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* ---------- Container editorial ---------- */
+  .shell {
+    width: 100%;
+    max-width: 84rem;
+    margin-inline: auto;
+    /* 20px + notch/landscape safe areas — ritmo de app iOS */
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+
+  @media (min-width: 768px) {
+    .shell {
+      padding-left: max(2.5rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2.5rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .shell {
+      padding-left: max(4rem, env(safe-area-inset-left, 0px));
+      padding-right: max(4rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  /* ---------- Tipografia display ---------- */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Máscaras orgânicas da identidade ---------- */
+  .mask-arch {
+    border-radius: 50% 50% 1.25rem 1.25rem / 34% 34% 1.25rem 1.25rem;
+    overflow: hidden;
+  }
+
+  /* Cápsula vertical, como as fotos ovais do material oficial */
+  .mask-oval {
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .mask-leaf {
+    border-radius: 14rem 1.75rem 14rem 1.75rem;
+    overflow: hidden;
+  }
+
+  /* ---------- Reveal por palavra ----------
+     Cada palavra tem a própria máscara, então o efeito funciona
+     igual em títulos de uma ou de várias linhas. */
+  .reveal-line {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+
+  .reveal-word {
+    display: inline-block;
+    will-change: transform;
+  }
+
+  /* ---------- Textura sutil de papel ---------- */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      rgba(157, 119, 98, 0.16) 1px,
+      transparent 0
+    );
+    background-size: 4px 4px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Safe areas iOS / Dynamic Island / home indicator */
+  .pb-safe {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .pt-safe {
+    padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  }
+
+  .px-safe {
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+
+  .min-h-app {
+    min-height: 100dvh;
+    min-height: 100svh;
+  }
+
+  /* Esconde a barra de rolagem em carrosséis mobile */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-gallery {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-item {
+    scroll-snap-align: center;
+  }
+}
+
+/* ==========================================================================
+   Redução de movimento — o conteúdo aparece inteiro, sem animação obrigatória
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

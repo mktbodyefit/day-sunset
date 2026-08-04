@@ -18,11 +18,13 @@ const RATIOS = [
   "aspect-[16/11]",
 ];
 
-export default function Gallery() {
-  const root = useRef<HTMLElement>(null);
+export default function Gallery({ embedded = false }: { embedded?: boolean }) {
+  const root = useRef<HTMLElement | null>(null);
   const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (embedded) return;
+
     const el = root.current;
     const strip = track.current;
     if (!el || !strip) return;
@@ -38,7 +40,6 @@ export default function Gallery() {
     const ctx = gsap.context(() => {
       const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
 
-      /* Desktop: a faixa desliza horizontalmente enquanto a seção fica presa. */
       if (isDesktop) {
         const distance = () => strip.scrollWidth - el.clientWidth + 96;
         gsap.to(strip, {
@@ -56,7 +57,6 @@ export default function Gallery() {
         });
       }
 
-      /* Entrada das imagens (nos dois formatos). */
       cards.forEach((card) => {
         gsap.fromTo(
           card,
@@ -81,7 +81,45 @@ export default function Gallery() {
       ctx.revert();
       ScrollTrigger.refresh();
     };
-  }, []);
+  }, [embedded]);
+
+  if (embedded) {
+    return (
+      <div className="relative">
+        <p className="mb-8 max-w-[46ch] text-[1.0625rem] leading-relaxed text-muted">
+          O que fica depois do sunset — registros do espaço e da atmosfera que
+          envolvem a experiência.
+        </p>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {gallery.map((shot) => (
+            <li
+              key={shot.src}
+              className="group relative aspect-[4/5] overflow-hidden rounded-[1.25rem]"
+            >
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                loading="lazy"
+                quality={80}
+                sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-brown/75 via-brown/10 to-transparent"
+              />
+              {shot.word && (
+                <span className="absolute bottom-4 left-5 font-display text-xl text-offwhite italic drop-shadow-[0_2px_12px_rgba(56,47,43,0.55)]">
+                  {shot.word}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
 
   return (
     <section
@@ -104,9 +142,7 @@ export default function Gallery() {
         <div
           ref={track}
           className={cn(
-            /* Mobile / tablet: carrossel com snap horizontal */
             "no-scrollbar snap-gallery flex w-full gap-4 overflow-x-auto px-5 pb-2 sm:gap-5 md:px-10",
-            /* Desktop: faixa empurrada pelo ScrollTrigger */
             "lg:w-max lg:items-center lg:gap-8 lg:overflow-visible lg:px-16 lg:pb-0",
           )}
         >

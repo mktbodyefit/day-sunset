@@ -1,5 +1,5 @@
 /**
- * SEÇÃO DE INSCRIÇÃO
+ * SEÇÃO DE INSCRIÇÃO / PRÉ-VENDA
  * ------------------------------------------------------------------
  * `experienceIncludes` descreve o que compõe a tarde, com base nos
  * elementos previstos no material oficial do evento.
@@ -7,13 +7,33 @@
  * algum item for exclusivo de determinada cota ou lote.
  */
 
+export const experienceIncludesTitle = "O que está incluso na sua experiência";
+
+export const experienceIncludesIntro =
+  "Mais do que um evento. Uma experiência criada nos mínimos detalhes.";
+
 export const experienceIncludes = [
-  "Vivência de movimento guiada no gramado",
-  "Ativações e experiências das marcas parceiras",
-  "Espaços de autocuidado e relaxamento",
-  "Cenários pensados para registro e conteúdo",
-  "Momento sunset à beira do lago",
+  "Look exclusivo desenvolvido especialmente para o Body&Fit Day.",
+  "Kit exclusivo preparado para cada participante.",
+  "Brunch & Coffee Time durante o evento.",
+  "Área Wellness com massagens e experiências de relaxamento.",
+  "Aulas e ativações fitness ao longo do dia.",
+  "Experiências exclusivas e brindes com marcas parceiras.",
+  "Sunset de encerramento em um cenário à beira do lago.",
 ];
+
+/** Título e texto do bloco de pré-venda no formulário / CTAs. */
+export const preSaleCta = {
+  /** Título da página de inscrição. */
+  label: "Quero participar da Pré-Venda Exclusiva",
+  /** CTA da seção Participar na landing (leva para /pre-venda). */
+  limitedLabel: "Quero participar da Pré-Venda Limitada",
+  shortLabel: "Pré-venda exclusiva",
+  /** Rota da página de inscrição com valores e formulário. */
+  href: "/pre-venda",
+  description:
+    "Os primeiros acessos serão liberados exclusivamente para quem fizer parte da lista de pré-venda. Após a abertura oficial, a disponibilidade dependerá das vagas remanescentes.",
+};
 
 /** Frases curtas de reforço exibidas junto ao card de inscrição. */
 export const ticketReassurance = [

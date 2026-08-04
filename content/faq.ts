@@ -21,18 +21,22 @@ export const faq: FaqItem[] = [
   {
     question: "Qual é a data e o horário?",
     answer:
-      "O Body&Fit Day Sunset acontece no dia 23 de agosto, das 14h às 18h. Recomendamos chegar no início da tarde para aproveitar a experiência desde a recepção.",
+      "O Body&Fit Day Sunset acontece no dia 22 de agosto, das 14h às 19h. Recomendamos chegar no início da tarde para aproveitar a experiência desde a recepção.",
   },
   {
     question: "O que está incluído na experiência?",
     answer:
-      "A tarde reúne uma vivência de movimento guiada, ativações das marcas parceiras, momentos de autocuidado e o encerramento no pôr do sol à beira do lago. Os detalhes do que acompanha cada participação são confirmados no contato com a nossa concierge.",
-    needsReview: true,
+      "Look exclusivo, kit do participante, Brunch & Coffee Time, área Wellness, aulas e ativações fitness, experiências com marcas parceiras e sunset de encerramento à beira do lago. Os detalhes finais são confirmados no contato com a nossa concierge.",
+  },
+  {
+    question: "Como funciona a pré-venda?",
+    answer:
+      "Você manifesta interesse pela página de pré-venda exclusiva. Os primeiros acessos são liberados para quem estiver nessa lista. Após a abertura oficial, a disponibilidade depende das vagas remanescentes. Os valores e o formulário ficam apenas na página de pré-venda.",
   },
   {
     question: "Como funciona a inscrição?",
     answer:
-      "Você manifesta interesse pelo formulário desta página. Nossa concierge entra em contato para confirmar sua participação, informar o investimento e orientar o pagamento. A vaga só é garantida após essa confirmação.",
+      "Na página de pré-venda você manifesta interesse pelo formulário. Nossa concierge entra em contato para confirmar sua participação e orientar o pagamento. A vaga só é garantida após essa confirmação.",
   },
   {
     question: "Preciso levar algum item?",
@@ -60,6 +64,6 @@ export const faq: FaqItem[] = [
   {
     question: "Como falar com a equipe?",
     answer:
-      "Pelo Instagram oficial @bodyefitoficial — responda no direct. Os canais oficiais do evento também aparecem no rodapé da página. Dúvidas sobre inscrição, acesso e programação são bem-vindas.",
+      "Pelo WhatsApp oficial ou pelo Instagram @bodyefitoficial. Na página de pré-venda há um atalho flutuante para tirar dúvidas. Os canais oficiais também aparecem no rodapé.",
   },
 ];

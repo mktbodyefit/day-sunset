@@ -12,11 +12,9 @@ import SunRays from "@/components/graphics/SunRays";
 
 const NAV = [
   { label: "Experiência", href: "#experiencia" },
-  { label: "Programação", href: "#programacao" },
-  { label: "Local", href: "#local" },
+  { label: "Explore", href: "#explore" },
   { label: "Participar", href: "#inscricao" },
   { label: "Ingresso", href: "#resgate" },
-  { label: "Dúvidas", href: "#duvidas" },
 ];
 
 export default function Header() {

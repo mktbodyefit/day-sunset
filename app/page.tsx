@@ -4,12 +4,8 @@ import HeroMedia from "@/components/HeroMedia";
 import Manifesto from "@/components/Manifesto";
 import Experience from "@/components/Experience";
 import ImmersiveSection from "@/components/ImmersiveSection";
-import Schedule from "@/components/Schedule";
-import Venue from "@/components/Venue";
-import Audience from "@/components/Audience";
-import Gallery from "@/components/Gallery";
+import ExploreAccordion from "@/components/ExploreAccordion";
 import TicketSection from "@/components/TicketSection";
-import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import MobileCta from "@/components/MobileCta";
 import Partners from "@/components/Partners";
@@ -24,13 +20,9 @@ export default function Home() {
         <Manifesto />
         <Experience />
         <ImmersiveSection />
-        <Schedule />
-        <Venue />
-        <Audience />
-        <Gallery />
+        <ExploreAccordion />
         <TicketSection />
         <Partners />
-        <Faq />
         <TicketRedeemSection />
       </main>
       <Footer />

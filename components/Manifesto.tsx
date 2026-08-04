@@ -40,7 +40,7 @@ export default function Manifesto() {
 
           <div className="mt-9 max-w-[52ch] space-y-6 text-[1.0625rem] leading-[1.75] text-muted">
             <RevealText
-              text={`O ${eventData.name} celebra o primeiro aniversário da loja física da Body&Fit com uma experiência criada para ir além do convencional.`}
+              text="Em celebração ao aniversário da marca, o Body&Fit Day Sunset reúne bem-estar, experiências exclusivas e momentos inesquecíveis em um cenário único à beira do lago."
             />
             <RevealText
               text="Em uma casa à beira do lago, natureza, movimento e bem-estar se encontram em uma tarde pensada para gerar memórias, conexões e novas experiências."

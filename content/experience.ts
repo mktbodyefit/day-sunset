@@ -48,9 +48,9 @@ export const pillars: Pillar[] = [
   {
     id: "autocuidado",
     label: "04",
-    title: "Autocuidado",
+    title: "Brunch e Coffee Time",
     description:
-      "Experiências que valorizam saúde, beleza e equilíbrio.",
+      "Uma pausa especial para saborear o momento, conversar e recarregar entre as experiências do dia.",
     icon: "autocuidado",
     image: "/images/varanda-lounge.jpg",
     alt: "Varanda com mesas de madeira e vista para o lago",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, AlertCircle, MessageCircle } from "lucide-react";
+import { Loader2, AlertCircle } from "lucide-react";
 import { eventData } from "@/content/event";
 import { contactCta } from "@/lib/cta";
 import {
@@ -15,6 +15,8 @@ import {
 } from "@/lib/utils";
 import MagneticButton from "@/components/animations/MagneticButton";
 import InterestTicket from "@/components/InterestTicket";
+import PreSalePrice from "@/components/PreSalePrice";
+import { preSaleCta } from "@/content/ticket";
 
 type Fields = {
   name: string;
@@ -38,7 +40,13 @@ const EMPTY: Fields = {
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export default function RegistrationForm() {
+type Props = {
+  /** Na página dedicada de pré-venda usamos h1; no embed legado, h3. */
+  headingAs?: "h1" | "h3";
+};
+
+export default function RegistrationForm({ headingAs = "h3" }: Props) {
+  const Heading = headingAs;
   const [values, setValues] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -142,13 +150,13 @@ export default function RegistrationForm() {
   /* ---------------- Formulário ---------------- */
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <h3 className="font-display text-[2rem] text-ink md:text-[2.25rem]">
-        Quero participar
-      </h3>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">
-        Deixe seus dados. Nossa concierge confirma sua vaga e envia as
-        orientações de pagamento.
+      <Heading className="font-display text-[1.85rem] leading-tight text-ink md:text-[2.25rem]">
+        {preSaleCta.label}
+      </Heading>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+        {preSaleCta.description}
       </p>
+      <PreSalePrice size="lg" className="mt-5" />
 
       <div className="mt-7 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5">
         <Field
@@ -313,7 +321,7 @@ export default function RegistrationForm() {
               Enviando
             </>
           ) : (
-            "Enviar interesse"
+            "Quero garantir minha vaga"
           )}
         </MagneticButton>
       </div>

@@ -20,16 +20,16 @@ export const eventData = {
     "Uma tarde de movimento, conexão, autocuidado e experiências à beira do lago.",
 
   /* ---------------- Data, horário e local ---------------- */
-  date: "23 de agosto",
-  dateShort: "23.08",
-  time: "14h às 18h",
+  date: "22 de agosto",
+  dateShort: "22.08",
+  time: "14h às 19h",
   city: "Brasília",
   state: "DF",
 
   /** Data e hora em formato ISO — usados nos dados estruturados (SEO).
    *  Ajuste o ano/fuso caso a edição mude. */
-  startISO: "2026-08-23T14:00:00-03:00",
-  endISO: "2026-08-23T18:00:00-03:00",
+  startISO: "2026-08-22T14:00:00-03:00",
+  endISO: "2026-08-22T19:00:00-03:00",
 
   /** Nome do espaço. Deixe "" enquanto não for divulgado publicamente. */
   venueName: "Garten Haus Café Colonial",
@@ -44,9 +44,11 @@ export const eventData = {
   venueLat: -15.739252,
   venueLng: -47.835913,
 
-  /* ---------------- Comercial ---------------- */
-  /** Ex.: "R$ 290" — deixe "" enquanto o valor não estiver definido. */
-  ticketPrice: "",
+  /* ---------------- Comercial / Pré-venda ---------------- */
+  /** Valor de pré-venda exibido nos CTAs. */
+  ticketPrice: "R$ 349,00",
+  /** Valor cheio riscado ao lado do preço de pré-venda. */
+  ticketPriceOriginal: "R$ 400,00",
   /** Ex.: "12x de R$ 29" — opcional. */
   ticketInstallments: "",
   /** Ex.: "120 vagas" — deixe "" se ainda não definido. */
@@ -54,11 +56,13 @@ export const eventData = {
   /** Checkout externo (Sympla, Hotmart, etc.). Se preenchido e
    *  registrationMode = "external", os CTAs apontam para cá. */
   ticketUrl: "",
+  /** URL do tour 3D (Matterport etc.). Se vazio, a seção mostra o cenário aéreo. */
+  tour3dUrl: "",
 
   /* ---------------- Contato e redes ---------------- */
-  /** Deixe "" até o número oficial ser confirmado — a UI oculta o WhatsApp. */
-  whatsappUrl: "",
-  whatsappLabel: "",
+  /** Link wa.me — se vazio, a UI oculta o WhatsApp. */
+  whatsappUrl: "https://wa.me/556199918243",
+  whatsappLabel: "WhatsApp",
   instagramUrl: "https://www.instagram.com/bodyefitoficial/",
   instagramHandle: "@bodyefitoficial",
   /** Deixe "" enquanto o e-mail oficial não for divulgado. */

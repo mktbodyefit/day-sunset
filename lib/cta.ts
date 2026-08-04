@@ -1,19 +1,20 @@
 import { eventData } from "@/content/event";
+import { preSaleCta } from "@/content/ticket";
 
 /**
  * Destino do CTA principal.
- * Inscrição na própria página → âncora do formulário.
+ * Inscrição na LP → página de pré-venda (/pre-venda).
  * Plataforma externa → link do checkout em nova aba.
- * Modo external sem ticketUrl → trata como inscrição na página.
+ * Modo external sem ticketUrl → trata como inscrição interna.
  */
 export function primaryCta() {
   const external =
     eventData.registrationMode === "external" && eventData.ticketUrl.length > 0;
 
   return {
-    href: external ? eventData.ticketUrl : "#inscricao",
+    href: external ? eventData.ticketUrl : preSaleCta.href,
     target: external ? ("_blank" as const) : undefined,
-    label: external ? "Garantir minha vaga" : "Quero participar",
+    label: external ? "Garantir minha vaga" : preSaleCta.shortLabel,
     external,
   };
 }

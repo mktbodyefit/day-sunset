@@ -55,9 +55,9 @@ export const gallery: VenueImage[] = [
     word: "Bem-estar",
   },
   {
-    src: "/images/piscina-jardim.jpg",
-    alt: "Área da piscina com poltronas de madeira e vegetação tropical",
-    word: "Autocuidado",
+    src: "/images/varanda-lounge.jpg",
+    alt: "Varanda com mesas de madeira e vista para o lago — Brunch e Coffee Time",
+    word: "Brunch e Coffee Time",
   },
   {
     src: "/images/lago-deck-panoramico.jpg",

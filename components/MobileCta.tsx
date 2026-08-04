@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
-import { eventData } from "@/content/event";
 import { primaryCta } from "@/lib/cta";
+import { preSaleCta } from "@/content/ticket";
 
 /**
  * Barra de conversão fixa no rodapé do celular.
- * Aparece depois do hero e some ao chegar na seção de inscrição.
+ * Aparece depois do hero e some ao chegar na seção Participar.
  */
 export default function MobileCta() {
   const ref = useRef<HTMLDivElement>(null);
@@ -78,18 +78,18 @@ export default function MobileCta() {
         href={cta.href}
         target={cta.target}
         rel={cta.target === "_blank" ? "noopener noreferrer" : undefined}
-        className="flex items-center justify-between gap-4 rounded-full bg-pink px-6 py-4 text-shell shadow-[0_18px_40px_-16px_rgba(209,105,140,0.8)]"
+        className="flex items-center justify-between gap-4 rounded-[1.35rem] bg-pink px-5 py-3.5 text-shell shadow-[0_18px_40px_-16px_rgba(209,105,140,0.8)]"
         onFocus={() => {
           const el = ref.current;
           if (el) gsap.set(el, { yPercent: 0, autoAlpha: 1 });
         }}
       >
-        <span className="flex flex-col leading-tight">
-          <span className="text-[0.8125rem] font-semibold tracking-[0.1em] uppercase">
-            {cta.label}
+        <span className="flex min-w-0 flex-col leading-tight">
+          <span className="truncate text-[0.75rem] font-semibold tracking-[0.08em] uppercase">
+            {preSaleCta.shortLabel}
           </span>
-          <span className="text-[0.6875rem] tracking-[0.16em] text-shell/80 uppercase">
-            {eventData.date} · {eventData.time}
+          <span className="mt-1 truncate text-[0.8125rem] text-shell/85">
+            {preSaleCta.limitedLabel}
           </span>
         </span>
         <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />

@@ -9,9 +9,49 @@ import SectionLabel from "@/components/graphics/SectionLabel";
 import MagneticButton from "@/components/animations/MagneticButton";
 import { cn } from "@/lib/utils";
 
-export default function Faq() {
+export default function Faq({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState<number | null>(0);
   const contact = contactCta();
+
+  const list = (
+    <ul>
+      {faq.map((item, i) => (
+        <AccordionItem
+          key={item.question}
+          question={item.question}
+          answer={item.answer}
+          isOpen={open === i}
+          onToggle={() => setOpen(open === i ? null : i)}
+          index={i}
+        />
+      ))}
+    </ul>
+  );
+
+  if (embedded) {
+    return (
+      <div>
+        <p className="mb-6 max-w-[42ch] text-[0.9375rem] leading-relaxed text-muted">
+          {hasWhatsApp()
+            ? "Ficou alguma pergunta? Nossa equipe responde pelo WhatsApp."
+            : "Ficou alguma pergunta? Nossa equipe responde pelo Instagram."}
+        </p>
+        {list}
+        {contact && (
+          <div className="mt-8">
+            <MagneticButton
+              href={contact.href}
+              target={contact.target}
+              variant="secondary"
+              icon={false}
+            >
+              {contact.label}
+            </MagneticButton>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <section
@@ -45,20 +85,7 @@ export default function Faq() {
           )}
         </div>
 
-        <div className="lg:col-span-8">
-          <ul>
-            {faq.map((item, i) => (
-              <AccordionItem
-                key={item.question}
-                question={item.question}
-                answer={item.answer}
-                isOpen={open === i}
-                onToggle={() => setOpen(open === i ? null : i)}
-                index={i}
-              />
-            ))}
-          </ul>
-        </div>
+        <div className="lg:col-span-8">{list}</div>
       </div>
     </section>
   );

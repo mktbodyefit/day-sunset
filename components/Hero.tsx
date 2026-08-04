@@ -221,7 +221,7 @@ export default function Hero({ media }: { media: ReactNode }) {
           className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4"
         >
           <MagneticButton href={cta.href} target={cta.target} variant="primary">
-            {cta.label}
+            Garantir minha vaga
           </MagneticButton>
           <MagneticButton href="#experiencia" variant="outline-light" icon={false}>
             Conhecer a experiência

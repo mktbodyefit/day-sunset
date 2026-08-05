@@ -52,7 +52,7 @@ export function LookPicker({
     <fieldset className="mt-8">
       <Legend>{lookIntent.lookLabel}</Legend>
 
-      <div className="mt-3.5 grid grid-cols-2 gap-3 sm:max-w-[26rem] sm:gap-4">
+      <div className="mt-3.5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
         {lookIntent.lookOptions.map((look, index) => {
           const selected = value === look.value;
 
@@ -88,7 +88,7 @@ export function LookPicker({
                     src={src}
                     alt={`${look.value} na cor ${colorName}`}
                     fill
-                    sizes="(min-width: 640px) 13rem, 45vw"
+                    sizes="(min-width: 640px) 15rem, 45vw"
                     className={cn(
                       "object-cover transition-opacity duration-500",
                       colorName === activeColor ? "opacity-100" : "opacity-0",

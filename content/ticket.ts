@@ -42,9 +42,9 @@ export const preSaleCta = {
 /**
  * INTENÇÃO DE LOOK E COR
  * ------------------------------------------------------------------
- * São duas peças, cada uma nas duas cores. Ao trocar a cor no
- * formulário, as fotos dos cards acompanham a escolha — por isso todo
- * look precisa de uma foto para cada cor de `colorOptions`.
+ * Cada peça existe nas duas cores. Ao trocar a cor no formulário, as
+ * fotos dos cards acompanham a escolha — por isso todo look precisa de
+ * uma foto para cada cor de `colorOptions`.
  */
 export const lookIntent = {
   lookLabel: "Intenção de Look",
@@ -61,6 +61,13 @@ export const lookIntent = {
       images: {
         Marshmallow: "/images/look-conjunto-flare-marshmallow.jpeg",
         Amêndoa: "/images/look-conjunto-flare-amendoa.jpeg",
+      },
+    },
+    {
+      value: "Conjunto Vicenza",
+      images: {
+        Marshmallow: "/images/look-conjunto-vicenza-marshmallow.jpeg",
+        Amêndoa: "/images/look-conjunto-vicenza-amendoa.jpeg",
       },
     },
     {

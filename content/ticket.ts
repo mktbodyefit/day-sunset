@@ -39,13 +39,47 @@ export const preSaleCta = {
     "Os primeiros acessos serão liberados exclusivamente para quem fizer parte da lista de pré-venda. Após a abertura oficial, a disponibilidade dependerá das vagas remanescentes.",
 };
 
-/** Opções de intenção de look e cor coletadas no formulário. */
+/**
+ * INTENÇÃO DE LOOK E COR
+ * ------------------------------------------------------------------
+ * Cada look tem uma foto por cor: ao trocar a cor no formulário, as
+ * fotos dos cards acompanham a escolha. Looks sem foto (`images: null`)
+ * aparecem como card de texto — basta adicionar as imagens aqui quando
+ * a produção enviar.
+ */
 export const lookIntent = {
   lookLabel: "Intenção de Look",
-  lookOptions: ["Calça Flare", "Calça Reta", "Macacão Flare"],
   colorLabel: "Intenção de cor",
-  colorOptions: ["Marshmallow", "Amêndoa"],
-};
+
+  colorOptions: [
+    { value: "Marshmallow", swatch: "#f1ebe1" },
+    { value: "Amêndoa", swatch: "#a3805f" },
+  ],
+
+  lookOptions: [
+    {
+      value: "Conjunto Flare Wellness Harmony",
+      images: {
+        Marshmallow: "/images/look-conjunto-flare-marshmallow.jpeg",
+        Amêndoa: "/images/look-conjunto-flare-amendoa.jpeg",
+      },
+    },
+    {
+      value: "Calça Reta",
+      images: null,
+    },
+    {
+      value: "Macacão Flare Bellagio",
+      images: {
+        Marshmallow: "/images/look-macacao-flare-marshmallow.jpeg",
+        Amêndoa: "/images/look-macacao-flare-amendoa.jpeg",
+      },
+    },
+  ],
+} as const;
+
+/** Cor usada nas fotos enquanto a participante ainda não escolheu uma. */
+export const defaultLookColor = lookIntent.colorOptions[0].value;
 
 /** Frases curtas de reforço exibidas junto ao card de inscrição. */
 export const ticketReassurance = [

@@ -16,7 +16,8 @@ import {
 import MagneticButton from "@/components/animations/MagneticButton";
 import InterestTicket from "@/components/InterestTicket";
 import PreSalePrice from "@/components/PreSalePrice";
-import { lookIntent, preSaleCta } from "@/content/ticket";
+import { ColorPicker, LookPicker } from "@/components/LookPicker";
+import { preSaleCta } from "@/content/ticket";
 
 type Fields = {
   name: string;
@@ -243,19 +244,16 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
         )}
       </div>
 
-      <ChoiceGroup
+      <LookPicker
         id="look"
-        label={lookIntent.lookLabel}
-        options={lookIntent.lookOptions}
         value={values.look}
+        color={values.color}
         onChange={(v) => update("look", v)}
         error={errors.look}
       />
 
-      <ChoiceGroup
+      <ColorPicker
         id="color"
-        label={lookIntent.colorLabel}
-        options={lookIntent.colorOptions}
         value={values.color}
         onChange={(v) => update("color", v)}
         error={errors.color}
@@ -359,67 +357,6 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-
-type ChoiceGroupProps = {
-  id: string;
-  label: string;
-  options: string[];
-  value: string;
-  onChange: (value: string) => void;
-  error?: string;
-};
-
-/** Grupo de escolha única em formato de pills (intenção de look / cor). */
-function ChoiceGroup({
-  id,
-  label,
-  options,
-  value,
-  onChange,
-  error,
-}: ChoiceGroupProps) {
-  return (
-    <fieldset className="mt-7">
-      <legend className="text-[0.6875rem] tracking-[0.16em] text-muted uppercase">
-        {label}
-      </legend>
-      <div className="mt-3 flex flex-wrap gap-2.5">
-        {options.map((option, index) => {
-          const selected = value === option;
-          return (
-            <label
-              key={option}
-              className={cn(
-                "cursor-pointer rounded-full border px-4 py-2.5 text-[0.875rem] transition-colors duration-300",
-                selected
-                  ? "border-pink bg-pink text-shell"
-                  : "border-brown/25 bg-white text-ink hover:border-pink",
-              )}
-            >
-              <input
-                id={index === 0 ? id : undefined}
-                type="radio"
-                name={id}
-                value={option}
-                checked={selected}
-                onChange={() => onChange(option)}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? `${id}-error` : undefined}
-                className="sr-only"
-              />
-              {option}
-            </label>
-          );
-        })}
-      </div>
-      {error && (
-        <p id={`${id}-error`} className="mt-2 text-[0.8125rem] text-pink-deep">
-          {error}
-        </p>
-      )}
-    </fieldset>
-  );
-}
 
 type FieldProps = {
   id: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Image as ImageIcon } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { defaultLookColor, lookIntent } from "@/content/ticket";
 
@@ -52,7 +52,7 @@ export function LookPicker({
     <fieldset className="mt-8">
       <Legend>{lookIntent.lookLabel}</Legend>
 
-      <div className="mt-3.5 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <div className="mt-3.5 grid grid-cols-2 gap-3 sm:max-w-[26rem] sm:gap-4">
         {lookIntent.lookOptions.map((look, index) => {
           const selected = value === look.value;
 
@@ -82,38 +82,19 @@ export function LookPicker({
               />
 
               <span className="relative block aspect-[2/3] w-full overflow-hidden bg-white">
-                {look.images ? (
-                  Object.entries(look.images).map(([colorName, src]) => (
-                    <Image
-                      key={colorName}
-                      src={src}
-                      alt={`${look.value} na cor ${colorName}`}
-                      fill
-                      sizes="(min-width: 640px) 15rem, 45vw"
-                      className={cn(
-                        "object-cover transition-opacity duration-500",
-                        colorName === activeColor ? "opacity-100" : "opacity-0",
-                      )}
-                    />
-                  ))
-                ) : (
-                  <span
-                    className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center"
-                    style={{
-                      background:
-                        "linear-gradient(160deg, #fffaf4 0%, #fbf5ee 45%, #f5e8db 100%)",
-                    }}
-                  >
-                    <ImageIcon
-                      className="h-5 w-5 text-cappuccino"
-                      aria-hidden="true"
-                      strokeWidth={1.5}
-                    />
-                    <span className="text-[0.75rem] leading-snug text-muted">
-                      Foto em breve
-                    </span>
-                  </span>
-                )}
+                {Object.entries(look.images).map(([colorName, src]) => (
+                  <Image
+                    key={colorName}
+                    src={src}
+                    alt={`${look.value} na cor ${colorName}`}
+                    fill
+                    sizes="(min-width: 640px) 13rem, 45vw"
+                    className={cn(
+                      "object-cover transition-opacity duration-500",
+                      colorName === activeColor ? "opacity-100" : "opacity-0",
+                    )}
+                  />
+                ))}
 
                 <span
                   aria-hidden="true"

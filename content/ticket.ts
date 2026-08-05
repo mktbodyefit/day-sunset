@@ -42,10 +42,9 @@ export const preSaleCta = {
 /**
  * INTENÇÃO DE LOOK E COR
  * ------------------------------------------------------------------
- * Cada look tem uma foto por cor: ao trocar a cor no formulário, as
- * fotos dos cards acompanham a escolha. Looks sem foto (`images: null`)
- * aparecem como card de texto — basta adicionar as imagens aqui quando
- * a produção enviar.
+ * São duas peças, cada uma nas duas cores. Ao trocar a cor no
+ * formulário, as fotos dos cards acompanham a escolha — por isso todo
+ * look precisa de uma foto para cada cor de `colorOptions`.
  */
 export const lookIntent = {
   lookLabel: "Intenção de Look",
@@ -63,10 +62,6 @@ export const lookIntent = {
         Marshmallow: "/images/look-conjunto-flare-marshmallow.jpeg",
         Amêndoa: "/images/look-conjunto-flare-amendoa.jpeg",
       },
-    },
-    {
-      value: "Calça Reta",
-      images: null,
     },
     {
       value: "Macacão Flare Bellagio",

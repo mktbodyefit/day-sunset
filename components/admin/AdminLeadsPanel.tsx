@@ -19,7 +19,7 @@ type Lead = {
   color_intent?: string | null;
 };
 
-/** "Calça Flare · Marshmallow" ou "—" enquanto não informado. */
+/** "Macacão Flare Bellagio · Amêndoa" ou "—" enquanto não informado. */
 function lookSummary(lead: Lead) {
   const parts = [lead.look_intent, lead.color_intent].filter(Boolean);
   return parts.length > 0 ? parts.join(" · ") : "—";

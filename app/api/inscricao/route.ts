@@ -20,6 +20,8 @@ type Payload = {
   cpf?: string;
   birthdate?: string;
   instagram?: string;
+  lookIntent?: string;
+  colorIntent?: string;
   event?: string;
 };
 
@@ -73,13 +75,25 @@ export async function POST(request: Request) {
     cpf: body.cpf!.replace(/\D/g, ""),
     birthdate: body.birthdate?.trim() || null,
     instagram: body.instagram?.trim() || null,
+    look_intent: body.lookIntent?.trim() || null,
+    color_intent: body.colorIntent?.trim() || null,
     event: body.event?.trim() || "Body&Fit Day Sunset",
     source: "landing-page",
   };
 
   try {
     const supabase = createServiceClient();
-    const { error } = await supabase.from("leads").insert(lead);
+    let { error } = await supabase.from("leads").insert(lead);
+
+    // PGRST204 = coluna inexistente (migration de look/cor ainda não aplicada).
+    // Regrava sem os campos novos para não perder a lead.
+    if (error && error.code === "PGRST204") {
+      console.warn(
+        "[inscricao] colunas look_intent/color_intent ausentes — rode a migration 20260805000000_leads_look_intent.sql",
+      );
+      const { look_intent: _look, color_intent: _color, ...base } = lead;
+      ({ error } = await supabase.from("leads").insert(base));
+    }
 
     if (error) {
       // 23505 = unique_violation (CPF já cadastrado)

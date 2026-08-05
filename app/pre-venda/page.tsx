@@ -3,10 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { eventData } from "@/content/event";
-import { preSaleCta, ticketReassurance } from "@/content/ticket";
-import { hasExternalCheckout, primaryCta } from "@/lib/cta";
-import RegistrationForm from "@/components/RegistrationForm";
-import PreSalePrice from "@/components/PreSalePrice";
+import {
+  experienceIncludes,
+  experienceIncludesIntro,
+  experienceIncludesTitle,
+  preSaleCta,
+  ticketReassurance,
+} from "@/content/ticket";
 import MagneticButton from "@/components/animations/MagneticButton";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Footer from "@/components/Footer";
@@ -26,13 +29,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * Página de conversão da pré-venda — único lugar onde valores e formulário
- * aparecem. Acessada a partir da seção Participar na landing.
+ * Página de benefícios da pré-venda — destino de todos os CTAs da home.
+ * Apresenta o que está incluso na experiência; o botão "Garantir minha
+ * vaga" leva para a página de valores com o formulário (/inscricao).
  */
 export default function PreVendaPage() {
-  const showCheckout = hasExternalCheckout();
-  const cta = primaryCta();
-
   return (
     <>
       <header className="bg-offwhite">
@@ -72,36 +73,37 @@ export default function PreVendaPage() {
           </p>
 
           <div className="mt-8 rounded-[1.75rem] bg-shell p-5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.35)] sm:rounded-[2rem] sm:p-7 md:p-10">
-            {showCheckout ? (
-              <div className="py-6 text-center">
-                <h1 className="font-display text-[2rem] text-ink md:text-[2.5rem]">
-                  {preSaleCta.label}
-                </h1>
-                <p className="mx-auto mt-3 max-w-[42ch] text-[0.9375rem] leading-relaxed text-muted">
-                  {preSaleCta.description}
-                </p>
-                {eventData.ticketPrice && (
-                  <PreSalePrice size="lg" className="mt-5 justify-center" />
-                )}
-                {eventData.ticketInstallments && (
-                  <p className="mt-1 text-sm text-muted">
-                    {eventData.ticketInstallments}
-                  </p>
-                )}
-                <div className="mt-8 flex justify-center">
-                  <MagneticButton
-                    href={cta.href}
-                    target={cta.target}
-                    variant="primary"
-                    className="w-full sm:w-auto"
-                  >
-                    {cta.label}
-                  </MagneticButton>
-                </div>
-              </div>
-            ) : (
-              <RegistrationForm headingAs="h1" />
-            )}
+            <h1 className="font-display text-[1.85rem] leading-tight text-ink md:text-[2.25rem]">
+              {experienceIncludesTitle}
+            </h1>
+            <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">
+              {experienceIncludesIntro}
+            </p>
+
+            <ul className="mt-7 space-y-3.5">
+              {experienceIncludes.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-[0.9375rem] leading-relaxed text-ink/85"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-pink"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-9">
+              <MagneticButton
+                href={preSaleCta.checkoutHref}
+                variant="primary"
+                className="w-full sm:w-auto"
+              >
+                {preSaleCta.benefitsCtaLabel}
+              </MagneticButton>
+            </div>
 
             <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-brown/10 pt-6">
               {ticketReassurance.map((item) => (

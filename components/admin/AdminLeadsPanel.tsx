@@ -15,7 +15,15 @@ type Lead = {
   ticket_issued_at: string | null;
   checked_in_at: string | null;
   created_at: string;
+  look_intent?: string | null;
+  color_intent?: string | null;
 };
+
+/** "Calça Flare · Marshmallow" ou "—" enquanto não informado. */
+function lookSummary(lead: Lead) {
+  const parts = [lead.look_intent, lead.color_intent].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : "—";
+}
 
 function LeadActions({
   lead,
@@ -258,6 +266,10 @@ export default function AdminLeadsPanel() {
                         {lead.ticket_code ?? "—"}
                       </dd>
                     </div>
+                    <div className="col-span-2">
+                      <dt className="text-muted">Look</dt>
+                      <dd className="mt-0.5 text-ink">{lookSummary(lead)}</dd>
+                    </div>
                   </dl>
                   <div className="mt-4">
                     <LeadActions
@@ -280,6 +292,7 @@ export default function AdminLeadsPanel() {
                   <th className="py-3 pr-3 font-medium">Nome</th>
                   <th className="py-3 pr-3 font-medium">CPF</th>
                   <th className="py-3 pr-3 font-medium">Status</th>
+                  <th className="py-3 pr-3 font-medium">Look</th>
                   <th className="py-3 pr-3 font-medium">Ingresso</th>
                   <th className="py-3 font-medium">Ação</th>
                 </tr>
@@ -298,6 +311,9 @@ export default function AdminLeadsPanel() {
                       </td>
                       <td className="py-3.5 pr-3">
                         <LeadStatus lead={lead} />
+                      </td>
+                      <td className="py-3.5 pr-3 text-xs text-muted">
+                        {lookSummary(lead)}
                       </td>
                       <td className="py-3.5 pr-3 font-mono text-xs text-ink">
                         {lead.ticket_code ?? "—"}

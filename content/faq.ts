@@ -64,6 +64,6 @@ export const faq: FaqItem[] = [
   {
     question: "Como falar com a equipe?",
     answer:
-      "Pelo WhatsApp oficial ou pelo Instagram @bodyefitoficial. Na página de pré-venda há um atalho flutuante para tirar dúvidas. Os canais oficiais também aparecem no rodapé.",
+      "Pelo WhatsApp oficial ou pelo Instagram @bodyefitbsb. Na página de pré-venda há um atalho flutuante para tirar dúvidas. Os canais oficiais também aparecem no rodapé.",
   },
 ];

@@ -46,9 +46,9 @@ export const eventData = {
 
   /* ---------------- Comercial / Pré-venda ---------------- */
   /** Valor de pré-venda exibido nos CTAs. */
-  ticketPrice: "R$ 349,00",
+  ticketPrice: "R$ 449,00",
   /** Valor cheio riscado ao lado do preço de pré-venda. */
-  ticketPriceOriginal: "R$ 400,00",
+  ticketPriceOriginal: "R$ 549,00",
   /** Ex.: "12x de R$ 29" — opcional. */
   ticketInstallments: "",
   /** Ex.: "120 vagas" — deixe "" se ainda não definido. */
@@ -63,8 +63,8 @@ export const eventData = {
   /** Link wa.me — se vazio, a UI oculta o WhatsApp. */
   whatsappUrl: "https://wa.me/556199918243",
   whatsappLabel: "WhatsApp",
-  instagramUrl: "https://www.instagram.com/bodyefitoficial/",
-  instagramHandle: "@bodyefitoficial",
+  instagramUrl: "https://www.instagram.com/bodyefitbsb/",
+  instagramHandle: "@bodyefitbsb",
   /** Deixe "" enquanto o e-mail oficial não for divulgado. */
   email: "",
 

@@ -16,7 +16,7 @@ import {
 import MagneticButton from "@/components/animations/MagneticButton";
 import InterestTicket from "@/components/InterestTicket";
 import PreSalePrice from "@/components/PreSalePrice";
-import { preSaleCta } from "@/content/ticket";
+import { lookIntent, preSaleCta } from "@/content/ticket";
 
 type Fields = {
   name: string;
@@ -25,6 +25,8 @@ type Fields = {
   cpf: string;
   birthdate: string;
   instagram: string;
+  look: string;
+  color: string;
   terms: boolean;
 };
 
@@ -35,6 +37,8 @@ const EMPTY: Fields = {
   cpf: "",
   birthdate: "",
   instagram: "",
+  look: "",
+  color: "",
   terms: false,
 };
 
@@ -67,6 +71,8 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
     if (!isValidEmail(values.email)) next.email = "Informe um e-mail válido.";
     if (!isValidPhone(values.phone)) next.phone = "Informe um telefone com DDD.";
     if (askCpf && !isValidCpf(values.cpf)) next.cpf = "Informe um CPF válido.";
+    if (!values.look) next.look = "Escolha o look da sua preferência.";
+    if (!values.color) next.color = "Escolha a cor da sua preferência.";
     if (!values.terms) next.terms = "É preciso aceitar os termos para continuar.";
 
     setErrors(next);
@@ -78,6 +84,8 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
       "cpf",
       "birthdate",
       "instagram",
+      "look",
+      "color",
       "terms",
     ];
     const first = order.find((key) => next[key]);
@@ -111,6 +119,8 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
           instagram: askInstagram
             ? normalizeInstagram(values.instagram)
             : undefined,
+          lookIntent: values.look,
+          colorIntent: values.color,
           event: eventData.name,
         }),
       });
@@ -233,6 +243,24 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
         )}
       </div>
 
+      <ChoiceGroup
+        id="look"
+        label={lookIntent.lookLabel}
+        options={lookIntent.lookOptions}
+        value={values.look}
+        onChange={(v) => update("look", v)}
+        error={errors.look}
+      />
+
+      <ChoiceGroup
+        id="color"
+        label={lookIntent.colorLabel}
+        options={lookIntent.colorOptions}
+        value={values.color}
+        onChange={(v) => update("color", v)}
+        error={errors.color}
+      />
+
       <div className="mt-7">
         <label
           htmlFor="terms"
@@ -254,20 +282,21 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
             }}
           />
           <span>
-            Autorizo o contato da equipe Body&amp;Fit e o uso dos meus dados para
-            a organização do evento, conforme a{" "}
+            Autorizo o contato da equipe Body&amp;Fit, o uso dos meus dados para
+            a organização do evento e a captação e utilização da minha imagem,
+            voz e vídeos registrados durante o evento, conforme a{" "}
             <a
               href="/privacidade"
               className="text-pink-deep underline underline-offset-4"
             >
-              política de privacidade
+              Política de Privacidade
             </a>{" "}
             e os{" "}
             <a
               href="/termos"
               className="text-pink-deep underline underline-offset-4"
             >
-              termos de uso
+              Termos de Uso
             </a>
             .
           </span>
@@ -330,6 +359,67 @@ export default function RegistrationForm({ headingAs = "h3" }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
+
+type ChoiceGroupProps = {
+  id: string;
+  label: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+  error?: string;
+};
+
+/** Grupo de escolha única em formato de pills (intenção de look / cor). */
+function ChoiceGroup({
+  id,
+  label,
+  options,
+  value,
+  onChange,
+  error,
+}: ChoiceGroupProps) {
+  return (
+    <fieldset className="mt-7">
+      <legend className="text-[0.6875rem] tracking-[0.16em] text-muted uppercase">
+        {label}
+      </legend>
+      <div className="mt-3 flex flex-wrap gap-2.5">
+        {options.map((option, index) => {
+          const selected = value === option;
+          return (
+            <label
+              key={option}
+              className={cn(
+                "cursor-pointer rounded-full border px-4 py-2.5 text-[0.875rem] transition-colors duration-300",
+                selected
+                  ? "border-pink bg-pink text-shell"
+                  : "border-brown/25 bg-white text-ink hover:border-pink",
+              )}
+            >
+              <input
+                id={index === 0 ? id : undefined}
+                type="radio"
+                name={id}
+                value={option}
+                checked={selected}
+                onChange={() => onChange(option)}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? `${id}-error` : undefined}
+                className="sr-only"
+              />
+              {option}
+            </label>
+          );
+        })}
+      </div>
+      {error && (
+        <p id={`${id}-error`} className="mt-2 text-[0.8125rem] text-pink-deep">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
+}
 
 type FieldProps = {
   id: string;

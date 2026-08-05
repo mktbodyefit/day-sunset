@@ -43,7 +43,7 @@ export default function TicketRedeemSection() {
       };
 
       if (!res.ok || !data.ticket) {
-        setError(data.message ?? "Não encontramos seu ingresso.");
+        setError(data.message ?? "Não encontramos seu convite.");
         return;
       }
 
@@ -62,15 +62,15 @@ export default function TicketRedeemSection() {
     >
       <div className="shell relative grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
-          <SectionLabel tone="brown">Ingresso</SectionLabel>
+          <SectionLabel tone="brown">Convite Body&amp;Fit Day</SectionLabel>
           <AnimatedHeading
-            lines={["Resgate seu", "ingresso"]}
+            lines={["Resgate seu", "convite"]}
             className="mt-7 text-[clamp(2.25rem,5vw,3.5rem)] text-ink"
             accentClassName="text-brown italic"
           />
           <p className="mt-6 max-w-[40ch] text-[0.9375rem] leading-relaxed text-muted">
             Depois que a equipe confirmar sua compra, digite o CPF usado no
-            cadastro para ver seu ingresso com QR Code. Salve a imagem ou tire um
+            cadastro para ver seu convite com QR Code. Salve a imagem ou tire um
             print para apresentar na entrada.
           </p>
         </div>
@@ -115,7 +115,7 @@ export default function TicketRedeemSection() {
                 ) : (
                   <>
                     <Ticket className="h-4 w-4" aria-hidden="true" />
-                    Ver meu ingresso
+                    Ver meu convite
                   </>
                 )}
               </button>

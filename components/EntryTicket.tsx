@@ -26,7 +26,7 @@ export default function EntryTicket({
       }}
     >
       <div className="flex items-center justify-between border-b border-dashed border-brown/25 px-5 py-3.5">
-        <span className="eyebrow text-cappuccino">Ingresso</span>
+        <span className="eyebrow text-cappuccino">Convite Body&amp;Fit Day</span>
         <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-muted">
           {ticketCode}
         </span>
@@ -52,7 +52,7 @@ export default function EntryTicket({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={qrDataUrl}
-          alt={`QR Code do ingresso ${ticketCode}`}
+          alt={`QR Code do convite ${ticketCode}`}
           className="h-48 w-48 rounded-xl bg-shell"
         />
         <p className="mt-4 text-center text-[0.75rem] leading-relaxed text-muted">

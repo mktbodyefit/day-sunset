@@ -14,7 +14,7 @@ const NAV = [
   { label: "Experiência", href: "#experiencia" },
   { label: "Explore", href: "#explore" },
   { label: "Participar", href: "#inscricao" },
-  { label: "Ingresso", href: "#resgate" },
+  { label: "Convite Body&Fit Day", href: "#resgate" },
 ];
 
 export default function Header() {

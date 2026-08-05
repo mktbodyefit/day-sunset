@@ -16,6 +16,9 @@ export type LeadTicket = {
   ticket_issued_at: string | null;
   checked_in_at: string | null;
   birthdate: string | null;
+  /** Podem não existir no banco enquanto a migration de look não rodar. */
+  look_intent?: string | null;
+  color_intent?: string | null;
 };
 
 export function generateTicketCode() {
@@ -50,11 +53,10 @@ export async function buildTicketQrDataUrl(code: string) {
 
 export async function listLeadsForAdmin(): Promise<LeadTicket[]> {
   const supabase = createServiceClient();
+  // select("*") tolera colunas novas (look_intent/color_intent) antes da migration.
   const { data, error } = await supabase
     .from("leads")
-    .select(
-      "id, name, email, phone, cpf, status, source, created_at, ticket_code, ticket_issued_at, checked_in_at, birthdate",
-    )
+    .select("*")
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(error.message);

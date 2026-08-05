@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       const message =
         result.reason === "not_found"
           ? "Não encontramos interesse com este CPF."
-          : "Seu interesse ainda não foi convertido em ingresso. Aguarde a confirmação da equipe.";
+          : "Seu interesse ainda não foi convertido em convite. Aguarde a confirmação da equipe.";
 
       return NextResponse.json({ message }, { status: 404 });
     }
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("[ticket/resgate]", error);
     return NextResponse.json(
-      { message: "Não foi possível buscar seu ingresso agora." },
+      { message: "Não foi possível buscar seu convite agora." },
       { status: 502 },
     );
   }

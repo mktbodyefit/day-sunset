@@ -29,10 +29,22 @@ export const preSaleCta = {
   /** CTA da seção Participar na landing (leva para /pre-venda). */
   limitedLabel: "Quero participar da Pré-Venda Limitada",
   shortLabel: "Pré-venda exclusiva",
-  /** Rota da página de inscrição com valores e formulário. */
+  /** Rota da página de benefícios (destino de todos os CTAs da home). */
   href: "/pre-venda",
+  /** Rota da página de valores com o formulário de inscrição. */
+  checkoutHref: "/inscricao",
+  /** CTA da página de benefícios → página de valores/formulário. */
+  benefitsCtaLabel: "Garantir minha vaga",
   description:
     "Os primeiros acessos serão liberados exclusivamente para quem fizer parte da lista de pré-venda. Após a abertura oficial, a disponibilidade dependerá das vagas remanescentes.",
+};
+
+/** Opções de intenção de look e cor coletadas no formulário. */
+export const lookIntent = {
+  lookLabel: "Intenção de Look",
+  lookOptions: ["Calça Flare", "Calça Reta", "Macacão Flare"],
+  colorLabel: "Intenção de cor",
+  colorOptions: ["Marshmallow", "Amêndoa"],
 };
 
 /** Frases curtas de reforço exibidas junto ao card de inscrição. */

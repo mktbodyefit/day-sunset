@@ -185,6 +185,11 @@ export function ColorPicker({ id, value, onChange, error }: BaseProps) {
         })}
       </div>
 
+      <p className="mt-3 text-[0.75rem] leading-relaxed text-muted">
+        Os conjuntos são tamanho único, vestindo do 36 ao 40/42, podendo variar
+        conforme o biotipo.
+      </p>
+
       <FieldError id={id} message={error} />
     </fieldset>
   );

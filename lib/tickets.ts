@@ -16,9 +16,22 @@ export type LeadTicket = {
   ticket_issued_at: string | null;
   checked_in_at: string | null;
   birthdate: string | null;
+  instagram: string | null;
   /** Podem não existir no banco enquanto a migration de look não rodar. */
   look_intent?: string | null;
   color_intent?: string | null;
+};
+
+/** Campos que o painel admin pode corrigir manualmente. */
+export type LeadEditableFields = {
+  name: string;
+  email: string;
+  phone: string;
+  cpf: string;
+  birthdate: string | null;
+  instagram: string | null;
+  look_intent: string | null;
+  color_intent: string | null;
 };
 
 export function generateTicketCode() {
@@ -106,6 +119,48 @@ export async function confirmLeadPurchase(id: string) {
   }
 
   throw new Error("Não foi possível gerar um código de ingresso único.");
+}
+
+/**
+ * Corrige os dados de uma inscrição pelo painel.
+ * Só toca nos campos enviados — status, ingresso e check-in seguem
+ * sendo controlados pelas ações de confirmar/revogar.
+ */
+export async function updateLead(
+  id: string,
+  fields: Partial<LeadEditableFields>,
+) {
+  const supabase = createServiceClient();
+  const { data, error } = await supabase
+    .from("leads")
+    .update(fields)
+    .eq("id", id)
+    .select("*")
+    .maybeSingle();
+
+  if (error) {
+    // 23505 = unique_violation (CPF já usado por outra inscrição)
+    if (error.code === "23505") {
+      throw new Error("Já existe outra inscrição com este CPF.");
+    }
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error("Inscrição não encontrada.");
+  return data as LeadTicket;
+}
+
+/** Remove a inscrição em definitivo — inclusive o ingresso já emitido. */
+export async function deleteLead(id: string) {
+  const supabase = createServiceClient();
+  const { data, error } = await supabase
+    .from("leads")
+    .delete()
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("Inscrição não encontrada.");
 }
 
 export async function revokeLeadTicket(id: string) {

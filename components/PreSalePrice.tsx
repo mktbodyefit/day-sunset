@@ -17,6 +17,7 @@ export default function PreSalePrice({
 }: Props) {
   const original = eventData.ticketPriceOriginal;
   const price = eventData.ticketPrice;
+  const installments = eventData.ticketInstallments;
   if (!price) return null;
 
   const sizes = {
@@ -35,31 +36,38 @@ export default function PreSalePrice({
   }[size];
 
   return (
-    <p
-      className={cn(
-        "flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display",
-        className,
-      )}
-    >
-      {original && (
+    <div className={cn(className)}>
+      <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 font-display">
+        {original && (
+          <span
+            className={cn(
+              "line-through decoration-[1.5px]",
+              sizes.original,
+              tone === "light" ? "text-offwhite/55" : "text-muted",
+            )}
+          >
+            {original}
+          </span>
+        )}
         <span
           className={cn(
-            "line-through decoration-[1.5px]",
-            sizes.original,
-            tone === "light" ? "text-offwhite/55" : "text-muted",
+            sizes.price,
+            tone === "light" ? "text-pink-soft" : "text-pink-deep",
           )}
         >
-          {original}
+          {price}
         </span>
+      </p>
+      {installments && (
+        <p
+          className={cn(
+            "mx-auto mt-2 max-w-[34ch] text-center font-sans text-[0.8125rem] leading-relaxed tracking-[0.01em]",
+            tone === "light" ? "text-offwhite/60" : "text-muted",
+          )}
+        >
+          {installments}
+        </p>
       )}
-      <span
-        className={cn(
-          sizes.price,
-          tone === "light" ? "text-pink-soft" : "text-pink-deep",
-        )}
-      >
-        {price}
-      </span>
-    </p>
+    </div>
   );
 }

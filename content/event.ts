@@ -50,7 +50,8 @@ export const eventData = {
   /** Valor cheio riscado ao lado do preço de pré-venda. */
   ticketPriceOriginal: "R$ 549,00",
   /** Ex.: "12x de R$ 29" — opcional. */
-  ticketInstallments: "",
+  ticketInstallments:
+    "De R$549,00 por 449,00 no pix ou 499,00 até 3x no cartão.",
   /** Ex.: "120 vagas" — deixe "" se ainda não definido. */
   availableSpots: "",
   /** Checkout externo (Sympla, Hotmart, etc.). Se preenchido e

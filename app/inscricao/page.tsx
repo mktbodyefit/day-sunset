@@ -81,12 +81,7 @@ export default function InscricaoPage() {
                   {preSaleCta.description}
                 </p>
                 {eventData.ticketPrice && (
-                  <PreSalePrice size="lg" className="mt-5 justify-center" />
-                )}
-                {eventData.ticketInstallments && (
-                  <p className="mt-1 text-sm text-muted">
-                    {eventData.ticketInstallments}
-                  </p>
+                  <PreSalePrice size="lg" className="mt-5" />
                 )}
                 <div className="mt-8 flex justify-center">
                   <MagneticButton

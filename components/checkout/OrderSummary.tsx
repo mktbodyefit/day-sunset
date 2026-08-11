@@ -8,6 +8,10 @@ import { eventData } from "@/content/event";
 import { checkoutCopy, checkoutReassurance } from "@/content/checkout";
 import { formatBRL, type BillingType } from "@/lib/pricing";
 import { lookIntent } from "@/content/ticket";
+import CouponField, {
+  DiscountLine,
+  type AppliedCoupon,
+} from "@/components/checkout/CouponField";
 
 /**
  * RESUMO DO PEDIDO
@@ -17,11 +21,17 @@ import { lookIntent } from "@/content/ticket";
  */
 
 type Props = {
+  /** Valor final já com desconto, se houver cupom. */
   value: number;
+  /** Valor cheio do método, antes do cupom. */
+  originalValue: number;
   billingType: BillingType | null;
   installmentCount: number;
   look: string;
   color: string;
+  coupon: AppliedCoupon | null;
+  onApplyCoupon: (coupon: AppliedCoupon) => void;
+  onRemoveCoupon: () => void;
   className?: string;
 };
 
@@ -35,10 +45,14 @@ function lookImage(look: string, color: string) {
 
 export default function OrderSummary({
   value,
+  originalValue,
   billingType,
   installmentCount,
   look,
   color,
+  coupon,
+  onApplyCoupon,
+  onRemoveCoupon,
   className,
 }: Props) {
   const [open, setOpen] = useState(false);
@@ -90,8 +104,10 @@ export default function OrderSummary({
       <dl className="mt-5 space-y-2 border-t border-brown/12 pt-4 text-[0.875rem]">
         <div className="flex items-baseline justify-between gap-3">
           <dt className="text-muted">Ingresso individual</dt>
-          <dd className="text-ink">{formatBRL(value)}</dd>
+          <dd className="text-ink">{formatBRL(originalValue)}</dd>
         </div>
+
+        {coupon && <DiscountLine coupon={coupon} />}
 
         {methodLabel && (
           <div className="flex items-baseline justify-between gap-3">
@@ -101,12 +117,27 @@ export default function OrderSummary({
         )}
       </dl>
 
+      <CouponField
+        billingType={billingType ?? "PIX"}
+        installmentCount={installmentCount}
+        applied={coupon}
+        onApply={onApplyCoupon}
+        onRemove={onRemoveCoupon}
+      />
+
       <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-brown/12 pt-4">
         <span className="text-[0.6875rem] tracking-[0.16em] text-muted uppercase">
           Total
         </span>
-        <span className="font-display text-[1.75rem] text-pink-deep">
-          {formatBRL(value)}
+        <span className="flex items-baseline gap-2">
+          {coupon && (
+            <span className="text-[0.9375rem] text-muted line-through">
+              {formatBRL(originalValue)}
+            </span>
+          )}
+          <span className="font-display text-[1.75rem] text-pink-deep">
+            {formatBRL(value)}
+          </span>
         </span>
       </div>
 

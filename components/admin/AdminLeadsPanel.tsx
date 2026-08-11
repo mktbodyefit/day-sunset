@@ -23,6 +23,8 @@ type Payment = {
   status: string;
   paid_at: string | null;
   created_at: string;
+  coupon_code: string | null;
+  discount_value: number;
 };
 
 type Lead = {
@@ -83,6 +85,16 @@ function PaymentCell({ payment }: { payment?: Payment | null }) {
           currency: "BRL",
         })}
       </span>
+      {payment.coupon_code && (
+        <span className="text-xs text-pink-deep">
+          cupom {payment.coupon_code} (−
+          {payment.discount_value.toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          })}
+          )
+        </span>
+      )}
     </span>
   );
 }

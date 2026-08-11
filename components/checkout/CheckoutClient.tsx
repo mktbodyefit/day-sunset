@@ -6,8 +6,9 @@ import { cn, isValidCpf, isValidEmail, isValidPhone } from "@/lib/utils";
 import { contactCta } from "@/lib/cta";
 import { checkoutCopy } from "@/content/checkout";
 import { preSaleCta } from "@/content/ticket";
-import { priceFor, type BillingType } from "@/lib/pricing";
+import { applyDiscount, priceFor, type BillingType } from "@/lib/pricing";
 import { splitExpiry } from "@/lib/card";
+import type { AppliedCoupon } from "@/components/checkout/CouponField";
 import EntryTicket from "@/components/EntryTicket";
 import OrderSummary from "@/components/checkout/OrderSummary";
 import StepIdentity, {
@@ -57,13 +58,18 @@ export default function CheckoutClient({ pixAvailable }: Props) {
 
   const [pix, setPix] = useState<PixData | null>(null);
   const [ticket, setTicket] = useState<Ticket | null>(null);
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState("");
 
   const topRef = useRef<HTMLDivElement | null>(null);
 
-  const value = method ? priceFor(method) : priceFor("PIX");
+  const originalValue = method ? priceFor(method) : priceFor("PIX");
+  // Valor exibido. O que será cobrado de fato é recalculado no servidor.
+  const value = coupon
+    ? applyDiscount(originalValue, coupon.discountPercent).final
+    : originalValue;
 
   function focusTop() {
     requestAnimationFrame(() => {
@@ -153,6 +159,8 @@ export default function CheckoutClient({ pixAvailable }: Props) {
       lookIntent: identity.look,
       colorIntent: identity.color,
       terms: identity.terms,
+      // Só o código: o desconto e o valor final são recalculados no servidor.
+      couponCode: coupon?.code,
     };
   }
 
@@ -490,6 +498,7 @@ export default function CheckoutClient({ pixAvailable }: Props) {
                   setMethod(next);
                   setServerError("");
                 }}
+                discountPercent={coupon?.discountPercent ?? 0}
                 card={card}
                 cardErrors={cardErrors}
                 onCardChange={updateCard}
@@ -526,10 +535,14 @@ export default function CheckoutClient({ pixAvailable }: Props) {
 
       <OrderSummary
         value={value}
+        originalValue={originalValue}
         billingType={stage === "identity" ? null : method}
         installmentCount={card.installmentCount}
         look={identity.look}
         color={identity.color}
+        coupon={coupon}
+        onApplyCoupon={setCoupon}
+        onRemoveCoupon={() => setCoupon(null)}
         className="row-start-1 lg:row-start-auto"
       />
     </div>

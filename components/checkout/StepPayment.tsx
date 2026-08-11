@@ -3,7 +3,7 @@
 import { Loader2, QrCode, CreditCard } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { checkoutCopy } from "@/content/checkout";
-import { formatBRL, priceFor, type BillingType } from "@/lib/pricing";
+import { applyDiscount, formatBRL, priceFor, type BillingType } from "@/lib/pricing";
 import CardForm, { type CardValues } from "@/components/checkout/CardForm";
 import PixPanel, { type PixData } from "@/components/checkout/PixPanel";
 import MagneticButton from "@/components/animations/MagneticButton";
@@ -17,6 +17,8 @@ type Props = {
   pixAvailable: boolean;
   method: BillingType | null;
   onMethodChange: (method: BillingType) => void;
+  /** Percentual do cupom aplicado, para os preços já saírem com desconto. */
+  discountPercent: number;
 
   card: CardValues;
   cardErrors: Partial<Record<keyof CardValues, string>>;
@@ -40,6 +42,7 @@ type MethodOption = {
   label: string;
   hint: string;
   price: number;
+  fullPrice: number;
   icon: typeof QrCode;
 };
 
@@ -47,6 +50,7 @@ export default function StepPayment({
   pixAvailable,
   method,
   onMethodChange,
+  discountPercent,
   card,
   cardErrors,
   onCardChange,
@@ -58,6 +62,9 @@ export default function StepPayment({
   onPixRestart,
   loading,
 }: Props) {
+  const withCoupon = (full: number) =>
+    discountPercent > 0 ? applyDiscount(full, discountPercent).final : full;
+
   const options: MethodOption[] = [
     ...(pixAvailable
       ? [
@@ -65,7 +72,8 @@ export default function StepPayment({
             id: "PIX" as const,
             label: checkoutCopy.pixLabel,
             hint: checkoutCopy.pixHint,
-            price: priceFor("PIX"),
+            price: withCoupon(priceFor("PIX")),
+            fullPrice: priceFor("PIX"),
             icon: QrCode,
           },
         ]
@@ -74,7 +82,8 @@ export default function StepPayment({
       id: "CREDIT_CARD" as const,
       label: checkoutCopy.cardLabel,
       hint: checkoutCopy.cardHint,
-      price: priceFor("CREDIT_CARD"),
+      price: withCoupon(priceFor("CREDIT_CARD")),
+      fullPrice: priceFor("CREDIT_CARD"),
       icon: CreditCard,
     },
   ];
@@ -149,6 +158,11 @@ export default function StepPayment({
                 </span>
 
                 <span className="shrink-0 text-right">
+                  {option.price !== option.fullPrice && (
+                    <span className="block text-[0.75rem] text-muted line-through">
+                      {formatBRL(option.fullPrice)}
+                    </span>
+                  )}
                   <span className="block font-display text-[1.125rem] text-pink-deep">
                     {formatBRL(option.price)}
                   </span>
@@ -172,6 +186,7 @@ export default function StepPayment({
           onChange={onCardChange}
           onSubmit={onCardSubmit}
           loading={loading}
+          discountPercent={discountPercent}
         />
       )}
 

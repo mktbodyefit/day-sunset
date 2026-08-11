@@ -11,6 +11,8 @@ export type LeadPayment = {
   status: string;
   paid_at: string | null;
   created_at: string;
+  coupon_code: string | null;
+  discount_value: number;
 };
 
 export type LeadTicket = {
@@ -92,7 +94,7 @@ export async function listLeadsForAdmin(): Promise<LeadTicket[]> {
   const { data: orders, error: ordersError } = await supabase
     .from("orders")
     .select(
-      "lead_id, billing_type, installment_count, value, status, paid_at, created_at",
+      "lead_id, billing_type, installment_count, value, status, paid_at, created_at, coupon_code, discount_value",
     )
     .order("created_at", { ascending: false });
 
@@ -114,6 +116,8 @@ export async function listLeadsForAdmin(): Promise<LeadTicket[]> {
       status: row.status,
       paid_at: row.paid_at,
       created_at: row.created_at,
+      coupon_code: row.coupon_code ?? null,
+      discount_value: Number(row.discount_value ?? 0),
     });
   }
 

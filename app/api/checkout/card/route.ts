@@ -19,6 +19,7 @@ import {
   validateIdentity,
 } from "@/lib/checkout-validation";
 import { resolveCharge } from "@/lib/pricing";
+import { COUPON_MESSAGES, findValidCoupon } from "@/lib/coupons";
 import { checkoutCopy } from "@/content/checkout";
 import { getRegistrationOpen } from "@/lib/admin-stats";
 
@@ -90,10 +91,35 @@ export async function POST(request: Request) {
     );
   }
 
-  // O valor vem daqui, nunca do navegador.
+  // O valor vem daqui, nunca do navegador. O cupom é revalidado do zero:
+  // o cliente manda só o código, e o desconto sai do banco.
   let charge;
   try {
-    charge = resolveCharge("CREDIT_CARD", cardData.value.installmentCount);
+    const rawCoupon =
+      typeof (body as { couponCode?: unknown })?.couponCode === "string"
+        ? ((body as { couponCode: string }).couponCode ?? "").trim()
+        : "";
+
+    let discount = null;
+    if (rawCoupon) {
+      const lookup = await findValidCoupon(rawCoupon);
+      if (!lookup.ok) {
+        return NextResponse.json(
+          { message: COUPON_MESSAGES[lookup.reason], couponRejected: true },
+          { status: 422 },
+        );
+      }
+      discount = {
+        code: lookup.coupon.code,
+        percent: lookup.coupon.discountPercent,
+      };
+    }
+
+    charge = resolveCharge(
+      "CREDIT_CARD",
+      cardData.value.installmentCount,
+      discount,
+    );
   } catch (error) {
     return NextResponse.json(
       { message: error instanceof Error ? error.message : "Parcelamento inválido." },
@@ -210,6 +236,8 @@ export async function POST(request: Request) {
       asaasPaymentId: payment.id,
       status: emAnalise ? "AWAITING_RISK_ANALYSIS" : "PENDING",
       clientIp: ip,
+      couponCode: charge.couponCode,
+      discountValue: charge.discountValue,
     });
   } catch (error) {
     // Cobrança autorizada que não conseguimos registrar. Não cancelamos

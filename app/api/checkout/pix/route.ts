@@ -16,6 +16,7 @@ import {
 } from "@/lib/orders";
 import { clientIp, validateIdentity } from "@/lib/checkout-validation";
 import { resolveCharge } from "@/lib/pricing";
+import { COUPON_MESSAGES, findValidCoupon } from "@/lib/coupons";
 import { checkoutCopy } from "@/content/checkout";
 import { getRegistrationOpen } from "@/lib/admin-stats";
 
@@ -86,7 +87,39 @@ export async function POST(request: Request) {
     );
   }
 
-  const charge = resolveCharge("PIX", 1);
+  // O cupom é revalidado aqui, do zero. O que o navegador enviou é só o
+  // código — o desconto e o valor final saem do banco, nunca do cliente.
+  let charge;
+  try {
+    const rawCoupon = typeof (body as { couponCode?: unknown })?.couponCode === "string"
+      ? ((body as { couponCode: string }).couponCode ?? "").trim()
+      : "";
+
+    let discount = null;
+    if (rawCoupon) {
+      const lookup = await findValidCoupon(rawCoupon);
+      if (!lookup.ok) {
+        return NextResponse.json(
+          { message: COUPON_MESSAGES[lookup.reason], couponRejected: true },
+          { status: 422 },
+        );
+      }
+      discount = {
+        code: lookup.coupon.code,
+        percent: lookup.coupon.discountPercent,
+      };
+    }
+
+    charge = resolveCharge("PIX", 1, discount);
+  } catch (error) {
+    return NextResponse.json(
+      {
+        message:
+          error instanceof Error ? error.message : "Não foi possível calcular o valor.",
+      },
+      { status: 422 },
+    );
+  }
 
   let lead;
   try {
@@ -170,6 +203,8 @@ export async function POST(request: Request) {
       pixPayload: qrCode.payload,
       pixExpiresAt: qrCode.expirationDate || null,
       clientIp: ip,
+      couponCode: charge.couponCode,
+      discountValue: charge.discountValue,
     });
 
     return NextResponse.json({

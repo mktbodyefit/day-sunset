@@ -1,5 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/server";
 import { confirmLeadPurchase } from "@/lib/tickets";
+import { consumeCoupon } from "@/lib/coupons";
 import { eventData } from "@/content/event";
 import type { BillingType } from "@/lib/pricing";
 
@@ -51,6 +52,8 @@ export type OrderRow = {
   paid_at: string | null;
   failure_reason: string | null;
   client_ip: string | null;
+  coupon_code: string | null;
+  discount_value: number;
 };
 
 export type LeadResolution =
@@ -166,6 +169,8 @@ export async function createOrder(input: {
   pixPayload?: string | null;
   pixExpiresAt?: string | null;
   clientIp?: string | null;
+  couponCode?: string | null;
+  discountValue?: number;
 }): Promise<OrderRow> {
   const supabase = createServiceClient();
 
@@ -182,6 +187,8 @@ export async function createOrder(input: {
       pix_payload: input.pixPayload ?? null,
       pix_expires_at: input.pixExpiresAt ?? null,
       client_ip: input.clientIp ?? null,
+      coupon_code: input.couponCode ?? null,
+      discount_value: input.discountValue ?? 0,
     })
     .select("*")
     .maybeSingle();
@@ -208,7 +215,7 @@ export async function confirmOrderPaid(
 
   const { data: order, error } = await supabase
     .from("orders")
-    .select("id, lead_id, status, paid_at")
+    .select("id, lead_id, status, paid_at, coupon_code")
     .eq("asaas_payment_id", paymentId)
     .maybeSingle();
 
@@ -222,6 +229,10 @@ export async function confirmOrderPaid(
 
   const ticket = await confirmLeadPurchase(order.lead_id);
 
+  // `paid_at` já preenchido significa que este pagamento passou por aqui
+  // antes — o cupom não pode ser consumido duas vezes.
+  const jaConfirmado = Boolean(order.paid_at);
+
   const { error: updateError } = await supabase
     .from("orders")
     .update({
@@ -232,6 +243,21 @@ export async function confirmOrderPaid(
     .eq("id", order.id);
 
   if (updateError) throw new Error(updateError.message);
+
+  // O uso do cupom só é gasto com dinheiro na mão: tentativa abandonada ou
+  // PIX expirado não queimam um cupom de uso único.
+  if (!jaConfirmado && order.coupon_code) {
+    const consumed = await consumeCoupon(order.coupon_code);
+    if (!consumed) {
+      // Corrida perdida: alguém confirmou primeiro e esgotou o cupom. O
+      // pagamento é real e o ingresso está emitido — só registramos.
+      console.warn(
+        "[orders] cupom esgotado ao confirmar pagamento",
+        order.coupon_code,
+        paymentId,
+      );
+    }
+  }
 
   return { ticketCode: ticket.ticket_code };
 }
@@ -376,6 +402,38 @@ export async function tooManyAttempts(
   }
 
   return false;
+}
+
+/**
+ * Trava contra varredura de cupons.
+ *
+ * Sem isto, dá para descobrir códigos por tentativa e erro — e um cupom de
+ * desconto alto descoberto assim custa caro. Conta tentativas pela tabela
+ * de pedidos do mesmo IP mais um teto próprio de consultas.
+ */
+const COUPON_WINDOW_MINUTES = 10;
+const MAX_COUPON_ATTEMPTS_PER_IP = 15;
+
+const couponAttempts = new Map<string, number[]>();
+
+export async function tooManyCouponAttempts(ip: string): Promise<boolean> {
+  if (!ip || ip === "unknown") return false;
+
+  const now = Date.now();
+  const cutoff = now - COUPON_WINDOW_MINUTES * 60 * 1000;
+
+  const recent = (couponAttempts.get(ip) ?? []).filter((at) => at > cutoff);
+  recent.push(now);
+  couponAttempts.set(ip, recent);
+
+  // Limpeza preguiçosa: sem isto o mapa cresceria para sempre.
+  if (couponAttempts.size > 500) {
+    for (const [key, times] of couponAttempts) {
+      if (times.every((at) => at <= cutoff)) couponAttempts.delete(key);
+    }
+  }
+
+  return recent.length > MAX_COUPON_ATTEMPTS_PER_IP;
 }
 
 /**

@@ -10,7 +10,7 @@ import {
   maskExpiry,
   splitExpiry,
 } from "@/lib/card";
-import { installmentOptions } from "@/lib/pricing";
+import { applyDiscount, checkoutCreditCardPrice, installmentOptions } from "@/lib/pricing";
 import CheckoutField from "@/components/checkout/CheckoutField";
 import MagneticButton from "@/components/animations/MagneticButton";
 
@@ -51,6 +51,8 @@ type Props = {
   onChange: <K extends keyof CardValues>(key: K, value: CardValues[K]) => void;
   onSubmit: () => void;
   loading: boolean;
+  /** Cupom aplicado — as parcelas precisam refletir o valor com desconto. */
+  discountPercent: number;
 };
 
 export default function CardForm({
@@ -59,6 +61,7 @@ export default function CardForm({
   onChange,
   onSubmit,
   loading,
+  discountPercent,
 }: Props) {
   const [cepStatus, setCepStatus] = useState<"idle" | "loading" | "found">(
     "idle",
@@ -66,7 +69,11 @@ export default function CardForm({
   const [address, setAddress] = useState("");
 
   const brand = detectBrand(values.number);
-  const options = installmentOptions();
+  const base =
+    discountPercent > 0
+      ? applyDiscount(checkoutCreditCardPrice(), discountPercent).final
+      : checkoutCreditCardPrice();
+  const options = installmentOptions(base);
 
   /** Preenche o endereço para a pessoa conferir que digitou o CEP certo. */
   async function lookupCep() {

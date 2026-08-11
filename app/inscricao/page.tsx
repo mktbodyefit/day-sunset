@@ -3,9 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { eventData } from "@/content/event";
-import { preSaleCta, ticketReassurance } from "@/content/ticket";
+import { preSaleCta } from "@/content/ticket";
 import { hasExternalCheckout, primaryCta } from "@/lib/cta";
-import RegistrationForm from "@/components/RegistrationForm";
+import { hasPixKey } from "@/lib/asaas";
+import CheckoutClient from "@/components/checkout/CheckoutClient";
 import PreSalePrice from "@/components/PreSalePrice";
 import MagneticButton from "@/components/animations/MagneticButton";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -25,13 +26,21 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+// A disponibilidade do PIX depende da conta no Asaas, que pode mudar sem
+// deploy. Renderizar sob demanda evita servir uma página em cache dizendo
+// que o PIX existe quando ele não existe (ou o contrário).
+export const dynamic = "force-dynamic";
+
 /**
- * Página de conversão — único lugar onde valores e formulário aparecem.
+ * Página de conversão — checkout transparente.
  * Acessada pelo CTA "Garantir minha vaga" da página de benefícios.
  */
-export default function InscricaoPage() {
-  const showCheckout = hasExternalCheckout();
+export default async function InscricaoPage() {
+  const showExternal = hasExternalCheckout();
   const cta = primaryCta();
+
+  // Sem chave PIX na conta, o QR Code vem vazio: melhor não oferecer.
+  const pixAvailable = showExternal ? false : await hasPixKey();
 
   return (
     <>
@@ -58,7 +67,10 @@ export default function InscricaoPage() {
         <OrganicWave className="h-12 md:h-16" opacity={0.5} />
       </header>
 
-      <main id="conteudo" className="relative overflow-hidden bg-cream py-14 md:py-20 lg:py-24">
+      <main
+        id="conteudo"
+        className="relative overflow-hidden bg-cream py-14 md:py-20 lg:py-24"
+      >
         <SunRays
           variant="half"
           rays={22}
@@ -66,13 +78,15 @@ export default function InscricaoPage() {
           className="absolute -top-20 right-[-10%] h-72 w-72 opacity-20"
         />
 
-        <div className="shell relative max-w-2xl">
+        <div
+          className={`shell relative ${showExternal ? "max-w-2xl" : "max-w-5xl"}`}
+        >
           <p className="text-[0.625rem] tracking-[0.28em] text-cappuccino uppercase">
             Pré-venda · {eventData.date} · {eventData.city}
           </p>
 
           <div className="mt-8 rounded-[1.75rem] bg-shell p-5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.35)] sm:rounded-[2rem] sm:p-7 md:p-10">
-            {showCheckout ? (
+            {showExternal ? (
               <div className="py-6 text-center">
                 <h1 className="font-display text-[2rem] text-ink md:text-[2.5rem]">
                   {preSaleCta.label}
@@ -95,23 +109,8 @@ export default function InscricaoPage() {
                 </div>
               </div>
             ) : (
-              <RegistrationForm headingAs="h1" />
+              <CheckoutClient pixAvailable={pixAvailable} />
             )}
-
-            <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-brown/10 pt-6">
-              {ticketReassurance.map((item) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-2 text-[0.75rem] text-muted"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1 w-1 rounded-full bg-pink"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </main>

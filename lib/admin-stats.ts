@@ -16,6 +16,15 @@ export type AgeBucket = { label: string; count: number };
 export type SourceBucket = { source: string; count: number };
 export type DayBucket = { date: string; label: string; count: number };
 
+/** Receita do checkout. Valores em reais. */
+export type RevenueStats = {
+  paid: number;
+  pending: number;
+  paidCount: number;
+  pendingCount: number;
+  byMethod: Array<{ method: "PIX" | "CREDIT_CARD"; count: number; total: number }>;
+};
+
 export type AdminStats = {
   total: number;
   withBirthdate: number;
@@ -24,6 +33,7 @@ export type AdminStats = {
   sources: SourceBucket[];
   byDay: DayBucket[];
   registrationOpen: boolean;
+  revenue: RevenueStats;
   recent: Array<{
     id: string;
     name: string;
@@ -86,15 +96,81 @@ export async function setRegistrationOpen(open: boolean) {
   if (error) throw new Error(error.message);
 }
 
+/**
+ * Receita a partir dos pedidos.
+ *
+ * "Pago" é só CONFIRMED/RECEIVED — o resto é expectativa, não dinheiro.
+ * Estornado e chargeback ficam de fora dos dois lados.
+ */
+async function getRevenue(): Promise<RevenueStats> {
+  const empty: RevenueStats = {
+    paid: 0,
+    pending: 0,
+    paidCount: 0,
+    pendingCount: 0,
+    byMethod: [],
+  };
+
+  const supabase = createServiceClient();
+  const { data, error } = await supabase
+    .from("orders")
+    .select("billing_type, value, status");
+
+  if (error) {
+    // Antes da migration do checkout a tabela não existe: o painel segue
+    // funcionando sem o bloco de receita.
+    console.warn("[admin-stats] receita indisponível", error.message);
+    return empty;
+  }
+
+  const methodTotals = new Map<string, { count: number; total: number }>();
+
+  for (const row of data ?? []) {
+    const order = row as { billing_type: string; value: number; status: string };
+    const value = Number(order.value);
+    const pago = order.status === "CONFIRMED" || order.status === "RECEIVED";
+
+    if (pago) {
+      empty.paid += value;
+      empty.paidCount += 1;
+
+      const current = methodTotals.get(order.billing_type) ?? {
+        count: 0,
+        total: 0,
+      };
+      methodTotals.set(order.billing_type, {
+        count: current.count + 1,
+        total: current.total + value,
+      });
+      continue;
+    }
+
+    if (order.status === "PENDING" || order.status === "AWAITING_RISK_ANALYSIS") {
+      empty.pending += value;
+      empty.pendingCount += 1;
+    }
+  }
+
+  empty.byMethod = Array.from(methodTotals.entries())
+    .map(([method, stats]) => ({
+      method: method as "PIX" | "CREDIT_CARD",
+      ...stats,
+    }))
+    .sort((a, b) => b.total - a.total);
+
+  return empty;
+}
+
 export async function getAdminStats(): Promise<AdminStats> {
   const supabase = createServiceClient();
 
-  const [leadsRes, configOpen] = await Promise.all([
+  const [leadsRes, configOpen, revenue] = await Promise.all([
     supabase
       .from("leads")
       .select("id, created_at, name, email, phone, birthdate, instagram, source, status")
       .order("created_at", { ascending: false }),
     getRegistrationOpen(),
+    getRevenue(),
   ]);
 
   if (leadsRes.error) throw new Error(leadsRes.error.message);
@@ -164,6 +240,7 @@ export async function getAdminStats(): Promise<AdminStats> {
       count,
     })),
     registrationOpen: configOpen,
+    revenue,
     recent: leads.slice(0, 12).map((lead) => ({
       id: lead.id,
       name: lead.name,

@@ -3,6 +3,16 @@ import QRCode from "qrcode";
 import { createServiceClient } from "@/lib/supabase/server";
 import { eventData } from "@/content/event";
 
+/** Resumo do pagamento exibido no painel — a tentativa mais recente. */
+export type LeadPayment = {
+  billing_type: "PIX" | "CREDIT_CARD";
+  installment_count: number;
+  value: number;
+  status: string;
+  paid_at: string | null;
+  created_at: string;
+};
+
 export type LeadTicket = {
   id: string;
   name: string;
@@ -20,6 +30,8 @@ export type LeadTicket = {
   /** Podem não existir no banco enquanto a migration de look não rodar. */
   look_intent?: string | null;
   color_intent?: string | null;
+  /** Ausente para inscrições anteriores ao checkout. */
+  payment?: LeadPayment | null;
 };
 
 /** Campos que o painel admin pode corrigir manualmente. */
@@ -73,7 +85,42 @@ export async function listLeadsForAdmin(): Promise<LeadTicket[]> {
     .order("created_at", { ascending: false });
 
   if (error) throw new Error(error.message);
-  return (data ?? []) as LeadTicket[];
+  const leads = (data ?? []) as LeadTicket[];
+
+  // Pagamentos vêm em consulta separada e são unidos em memória: mantém a
+  // listagem funcionando mesmo antes de a migration do checkout rodar.
+  const { data: orders, error: ordersError } = await supabase
+    .from("orders")
+    .select(
+      "lead_id, billing_type, installment_count, value, status, paid_at, created_at",
+    )
+    .order("created_at", { ascending: false });
+
+  if (ordersError) {
+    console.warn("[tickets] pagamentos indisponíveis", ordersError.message);
+    return leads;
+  }
+
+  // A query vem em ordem decrescente, então a primeira ocorrência de cada
+  // lead é a tentativa mais recente.
+  const latest = new Map<string, LeadPayment>();
+  for (const order of orders ?? []) {
+    const row = order as LeadPayment & { lead_id: string | null };
+    if (!row.lead_id || latest.has(row.lead_id)) continue;
+    latest.set(row.lead_id, {
+      billing_type: row.billing_type,
+      installment_count: row.installment_count,
+      value: Number(row.value),
+      status: row.status,
+      paid_at: row.paid_at,
+      created_at: row.created_at,
+    });
+  }
+
+  return leads.map((lead) => ({
+    ...lead,
+    payment: latest.get(lead.id) ?? null,
+  }));
 }
 
 export async function confirmLeadPurchase(id: string) {

@@ -16,6 +16,15 @@ import {
 import { maskCpf } from "@/lib/utils";
 import AdminLeadEditor from "@/components/admin/AdminLeadEditor";
 
+type Payment = {
+  billing_type: "PIX" | "CREDIT_CARD";
+  installment_count: number;
+  value: number;
+  status: string;
+  paid_at: string | null;
+  created_at: string;
+};
+
 type Lead = {
   id: string;
   name: string;
@@ -31,9 +40,52 @@ type Lead = {
   instagram: string | null;
   look_intent?: string | null;
   color_intent?: string | null;
+  payment?: Payment | null;
 };
 
 type Sort = "arrival" | "recent";
+
+/** Rótulos dos status de pagamento vindos do Asaas. */
+const PAYMENT_LABELS: Record<string, string> = {
+  PENDING: "Aguardando",
+  AWAITING_RISK_ANALYSIS: "Em análise",
+  CONFIRMED: "Pago",
+  RECEIVED: "Pago",
+  OVERDUE: "Expirado",
+  REFUNDED: "Estornado",
+  CHARGEBACK: "Chargeback",
+  FAILED: "Falhou",
+};
+
+/** "Cartão 3x · R$ 499,00" — ou "—" para inscrição sem checkout. */
+function PaymentCell({ payment }: { payment?: Payment | null }) {
+  if (!payment) return <span className="text-muted">—</span>;
+
+  const pago = payment.status === "CONFIRMED" || payment.status === "RECEIVED";
+  const problema = ["REFUNDED", "CHARGEBACK", "FAILED"].includes(payment.status);
+
+  const method =
+    payment.billing_type === "PIX"
+      ? "PIX"
+      : payment.installment_count > 1
+        ? `Cartão ${payment.installment_count}x`
+        : "Cartão";
+
+  return (
+    <span className="flex flex-col gap-0.5">
+      <span className={pago ? "text-ink" : problema ? "text-pink-deep" : "text-muted"}>
+        {PAYMENT_LABELS[payment.status] ?? payment.status}
+      </span>
+      <span className="text-xs text-muted">
+        {method} ·{" "}
+        {payment.value.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        })}
+      </span>
+    </span>
+  );
+}
 
 /** "Macacão Flare Bellagio · Amêndoa" ou "—" enquanto não informado. */
 function lookSummary(lead: Lead) {
@@ -466,6 +518,12 @@ export default function AdminLeadsPanel() {
                       <dd className="mt-0.5 text-ink">{lookSummary(lead)}</dd>
                     </div>
                     <div className="col-span-2">
+                      <dt className="text-muted">Pagamento</dt>
+                      <dd className="mt-0.5">
+                        <PaymentCell payment={lead.payment} />
+                      </dd>
+                    </div>
+                    <div className="col-span-2">
                       <dt className="text-muted">Ingresso</dt>
                       <dd className="mt-0.5 font-mono text-ink">
                         {lead.ticket_code ?? "—"}
@@ -513,6 +571,7 @@ export default function AdminLeadsPanel() {
                   <th className="py-3 pr-3 font-medium">CPF</th>
                   <th className="py-3 pr-3 font-medium">Inscrição</th>
                   <th className="py-3 pr-3 font-medium">Status</th>
+                  <th className="py-3 pr-3 font-medium">Pagamento</th>
                   <th className="py-3 pr-3 font-medium">Look</th>
                   <th className="py-3 pr-3 font-medium">Ingresso</th>
                   <th className="py-3 font-medium">Ações</th>
@@ -540,6 +599,9 @@ export default function AdminLeadsPanel() {
                       </td>
                       <td className="py-3.5 pr-3">
                         <LeadStatus lead={lead} />
+                      </td>
+                      <td className="py-3.5 pr-3 text-sm">
+                        <PaymentCell payment={lead.payment} />
                       </td>
                       <td className="py-3.5 pr-3 text-xs text-muted">
                         {lookSummary(lead)}

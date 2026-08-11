@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import type { AdminStats } from "@/lib/admin-stats";
+import { formatBRL } from "@/lib/pricing";
 import AdminLeadsPanel from "@/components/admin/AdminLeadsPanel";
 import Link from "next/link";
 
@@ -20,6 +21,7 @@ type Props = {
 
 function sourceLabel(source: string) {
   if (source === "landing-page") return "Landing page";
+  if (source === "checkout") return "Checkout";
   return source;
 }
 
@@ -223,6 +225,61 @@ export default function AdminDashboard({ initial }: Props) {
               value={String(stats.byDay.at(-1)?.count ?? 0)}
               hint="últimos registros do dia"
             />
+          </section>
+
+          {/* Receita do checkout */}
+          <section className="rounded-[1.5rem] bg-shell p-5 ring-1 ring-brown/12 sm:rounded-[1.75rem] sm:p-6 md:p-8">
+            <h2 className="font-display text-2xl text-ink">Receita</h2>
+            <p className="mt-1 text-sm text-muted">
+              Só entra em “recebido” o pagamento confirmado pelo Asaas.
+            </p>
+
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-cream/60 p-5">
+                <p className="text-[0.625rem] tracking-[0.18em] text-muted uppercase">
+                  Recebido
+                </p>
+                <p className="mt-2 font-display text-3xl text-pink-deep">
+                  {formatBRL(stats.revenue.paid)}
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  {stats.revenue.paidCount} pagamento
+                  {stats.revenue.paidCount === 1 ? "" : "s"}
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-cream/60 p-5">
+                <p className="text-[0.625rem] tracking-[0.18em] text-muted uppercase">
+                  Aguardando
+                </p>
+                <p className="mt-2 font-display text-3xl text-ink">
+                  {formatBRL(stats.revenue.pending)}
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  {stats.revenue.pendingCount} pendente
+                  {stats.revenue.pendingCount === 1 ? "" : "s"}
+                </p>
+              </div>
+            </div>
+
+            {stats.revenue.byMethod.length > 0 && (
+              <ul className="mt-5 space-y-2 border-t border-brown/12 pt-4">
+                {stats.revenue.byMethod.map((entry) => (
+                  <li
+                    key={entry.method}
+                    className="flex items-baseline justify-between gap-3 text-sm"
+                  >
+                    <span className="text-muted">
+                      {entry.method === "PIX" ? "PIX" : "Cartão de crédito"}
+                      <span className="ml-2 text-xs opacity-70">
+                        {entry.count}x
+                      </span>
+                    </span>
+                    <span className="text-ink">{formatBRL(entry.total)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
 
           <div className="grid gap-6 lg:grid-cols-2">

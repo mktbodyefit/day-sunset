@@ -8,7 +8,8 @@
     "dev:turbo": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:checkout": "node --experimental-strip-types --import ./scripts/register-alias.mjs --test scripts/smoke-checkout.ts"
   },
   "dependencies": {
     "@googlemaps/js-api-loader": "^2.1.1",

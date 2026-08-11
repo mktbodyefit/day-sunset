@@ -60,9 +60,16 @@ create table if not exists public.orders (
   failure_reason    text
 );
 
+-- Fora do CREATE de propósito: assim a migration também corrige uma base
+-- em que a tabela já foi criada sem esta coluna.
+-- Guardado para limitar tentativas de pagamento e travar teste de cartões.
+alter table public.orders
+  add column if not exists client_ip text;
+
 create index if not exists orders_lead_id_idx on public.orders (lead_id);
 create index if not exists orders_created_at_idx on public.orders (created_at desc);
 create index if not exists orders_status_idx on public.orders (status);
+create index if not exists orders_client_ip_idx on public.orders (client_ip, created_at desc);
 
 comment on table public.orders is
   'Tentativas de pagamento do checkout transparente (Asaas). Uma linha por cobrança criada.';

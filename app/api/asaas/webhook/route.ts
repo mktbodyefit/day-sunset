@@ -12,7 +12,7 @@ import {
  * WEBHOOK DO ASAAS — fonte da verdade da confirmação
  * ------------------------------------------------------------------
  * Configuração no painel do Asaas:
- *   URL          https://bodyfitdaysunset.com.br/api/asaas/webhook
+ *   URL          https://day-sunset.vercel.app/api/asaas/webhook
  *   Versão       v3
  *   Tipo         Sequencial (mantém a ordem e pausa a fila em caso de erro)
  *   Token        o mesmo valor de ASAAS_WEBHOOK_TOKEN

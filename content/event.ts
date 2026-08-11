@@ -82,7 +82,9 @@ export const eventData = {
   },
 
   /* ---------------- SEO ---------------- */
-  siteUrl: "https://bodyfitdaysunset.com.br",
+  /** Endereço público do site. Usado em canonical, Open Graph e SEO.
+   *  Ao apontar um domínio próprio, troque aqui também. */
+  siteUrl: "https://day-sunset.vercel.app",
   seoTitle: "Body&Fit Day Sunset | Experiência, conexão e bem-estar",
   seoDescription:
     "Uma tarde de movimento, autocuidado, conexão e experiências à beira do lago. Conheça o Body&Fit Day Sunset.",

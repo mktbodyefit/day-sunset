@@ -67,7 +67,7 @@ se receber erro:
 
 | Campo | Valor |
 |-------|-------|
-| URL | `https://bodyfitdaysunset.com.br/api/asaas/webhook` |
+| URL | `https://day-sunset.vercel.app/api/asaas/webhook` |
 | Versão da API | v3 |
 | Tipo de envio | Sequencial |
 | Fila de sincronização | Ativada |

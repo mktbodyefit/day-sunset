@@ -400,3 +400,19 @@ export async function recordWebhookEvent(
 
   throw new Error(error.message);
 }
+
+/**
+ * Solta a trava de um evento cujo processamento falhou, para que o reenvio
+ * do Asaas seja processado em vez de descartado como duplicata.
+ */
+export async function forgetWebhookEvent(id: string): Promise<void> {
+  const supabase = createServiceClient();
+  const { error } = await supabase
+    .from("asaas_webhook_events")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    console.error("[orders] falha ao soltar trava do evento", id, error.message);
+  }
+}

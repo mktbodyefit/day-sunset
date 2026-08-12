@@ -42,7 +42,7 @@ export function formatBRL(value: number): string {
  * Parcelas oferecidas no cartão.
  *
  * A divisão trabalha em centavos e o resíduo vai para a PRIMEIRA parcela,
- * que é como as operadoras fazem: 499,00 em 3x vira 166,34 + 166,33 + 166,33.
+ * que é como as operadoras fazem: 349,00 em 3x vira 116,34 + 116,33 + 116,33.
  * A soma bate exatamente com o total — nunca cobra um centavo a mais.
  */
 export function installmentOptions(baseValue = checkoutPricing.creditCard) {
@@ -61,11 +61,18 @@ export function installmentOptions(baseValue = checkoutPricing.creditCard) {
     const label =
       count === 1
         ? `À vista — ${formatBRL(total)}`
-        : remainder === 0
-          ? `${count}x de ${formatBRL(each)} sem juros`
-          : `${count}x — ${formatBRL(first)} + ${count - 1}x ${formatBRL(each)}`;
+        : `${count}x de ${formatBRL(each)} sem juros`;
 
-    return { count, total, each, first, label };
+    // Quando a divisão não fecha exata, a diferença de centavos cai na
+    // primeira parcela. Isso vai numa nota discreta em vez de dentro do
+    // rótulo: o que a pessoa precisa ler primeiro é "sem juros", e um
+    // rótulo com duas somas dentro esconde exatamente essa informação.
+    const note =
+      count === 1 || remainder === 0
+        ? null
+        : `1ª parcela de ${formatBRL(first)}`;
+
+    return { count, total, each, first, label, note };
   });
 }
 

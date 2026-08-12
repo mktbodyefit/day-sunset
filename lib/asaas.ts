@@ -186,7 +186,8 @@ function safeParse(text: string): unknown {
 // Chave PIX
 // ---------------------------------------------------------------------------
 
-let pixKeyCache: { value: boolean; at: number } | null = null;
+/** Guarda apenas o "sim" — ver o comentário em hasPixKey(). */
+let pixKeyCache: { at: number } | null = null;
 const PIX_CACHE_MS = 5 * 60 * 1000;
 
 /**
@@ -195,12 +196,16 @@ const PIX_CACHE_MS = 5 * 60 * 1000;
  * Sem chave, a cobrança PIX até é criada mas o QR Code volta vazio — a
  * compradora ficaria olhando para um quadrado em branco. O checkout usa
  * isso para esconder a opção em vez de oferecer um caminho que falha.
+ *
+ * Só o resultado positivo é cacheado. Cachear o "não" faria o PIX continuar
+ * escondido por até 5 minutos depois de a chave ser cadastrada no painel —
+ * tempo em que ninguém entende por que a opção não apareceu. O custo é uma
+ * consulta por render enquanto a conta não tem chave, e ela some assim que
+ * a chave existe.
  */
 export async function hasPixKey(): Promise<boolean> {
   const now = Date.now();
-  if (pixKeyCache && now - pixKeyCache.at < PIX_CACHE_MS) {
-    return pixKeyCache.value;
-  }
+  if (pixKeyCache && now - pixKeyCache.at < PIX_CACHE_MS) return true;
 
   if (!isAsaasConfigured()) return false;
 
@@ -208,9 +213,9 @@ export async function hasPixKey(): Promise<boolean> {
     const data = await asaasFetch<{ data?: Array<{ status?: string }> }>(
       "/pix/addressKeys",
     );
-    const value = (data?.data ?? []).some((key) => key.status === "ACTIVE");
-    pixKeyCache = { value, at: now };
-    return value;
+    const active = (data?.data ?? []).some((key) => key.status === "ACTIVE");
+    if (active) pixKeyCache = { at: now };
+    return active;
   } catch (error) {
     console.error("[asaas] falha ao consultar chaves PIX", error);
     // Não cacheia a falha: a próxima tentativa consulta de novo.

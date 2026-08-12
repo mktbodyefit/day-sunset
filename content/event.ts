@@ -46,12 +46,12 @@ export const eventData = {
 
   /* ---------------- Comercial / Pré-venda ---------------- */
   /** Valor de pré-venda exibido nos CTAs. */
-  ticketPrice: "R$ 449,00",
+  ticketPrice: "R$ 349,00",
   /** Valor cheio riscado ao lado do preço de pré-venda. */
-  ticketPriceOriginal: "R$ 549,00",
+  ticketPriceOriginal: "R$ 499,00",
   /** Ex.: "12x de R$ 29" — opcional. */
   ticketInstallments:
-    "De R$549,00 por 449,00 no pix ou 499,00 até 3x no cartão.",
+    "No PIX ou em até 3x sem juros no cartão.",
   /** Ex.: "120 vagas" — deixe "" se ainda não definido. */
   availableSpots: "",
   /** Checkout externo (Sympla, Hotmart, etc.). Se preenchido e

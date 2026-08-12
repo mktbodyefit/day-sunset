@@ -59,7 +59,7 @@ const PAYMENT_LABELS: Record<string, string> = {
   FAILED: "Falhou",
 };
 
-/** "Cartão 3x · R$ 499,00" — ou "—" para inscrição sem checkout. */
+/** "Cartão 3x · R$ 349,00" — ou "—" para inscrição sem checkout. */
 function PaymentCell({ payment }: { payment?: Payment | null }) {
   if (!payment) return <span className="text-muted">—</span>;
 

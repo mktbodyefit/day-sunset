@@ -215,6 +215,11 @@ export default function CardForm({
                 >
                   {option.label}
                 </span>
+                {option.note && (
+                  <span className="mt-0.5 text-[0.6875rem] leading-snug text-muted">
+                    {option.note}
+                  </span>
+                )}
               </label>
             );
           })}

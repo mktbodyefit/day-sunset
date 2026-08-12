@@ -40,14 +40,19 @@ Em `content/event.ts`:
 
 Os valores cobrados ficam em `content/checkout.ts`:
 
-| Campo | Uso |
-|-------|-----|
-| `checkoutPricing.pix` | Valor à vista no PIX |
-| `checkoutPricing.creditCard` | Valor no cartão |
-| `checkoutPricing.maxInstallments` | Parcelas sem juros |
+| Campo | Hoje | Uso |
+|-------|------|-----|
+| `checkoutPricing.pix` | R$ 349,00 | Valor à vista no PIX |
+| `checkoutPricing.creditCard` | R$ 349,00 | Valor no cartão |
+| `checkoutPricing.maxInstallments` | 3 | Parcelas sem juros |
 
-Ao mudar esses valores, atualize também `ticketInstallments` em `content/event.ts`,
-que é a frase exibida nos CTAs da landing.
+Os dois métodos custam o mesmo: R$ 349,00 no PIX ou em até 3x sem juros no
+cartão (3x de R$ 116,34 + 2x R$ 116,33 — o resíduo de centavos vai na primeira
+parcela, então a soma bate exata).
+
+Ao mudar esses valores, atualize também `ticketPrice`, `ticketPriceOriginal` e
+`ticketInstallments` em `content/event.ts`, que são o preço e a frase exibidos
+nos CTAs da landing.
 
 ### Checkout transparente (Asaas)
 
@@ -79,7 +84,18 @@ Eventos a marcar, em *Cobranças*: `PAYMENT_CONFIRMED`, `PAYMENT_RECEIVED`,
 
 **PIX exige chave cadastrada na conta Asaas.** Sem ela o QR Code volta vazio, e
 por isso o checkout esconde a opção PIX automaticamente e oferece só o cartão. A
-chave PIX, por sua vez, depende da conta bancária aprovada no painel do Asaas.
+chave PIX, por sua vez, depende da conta bancária aprovada no painel do Asaas
+(*Minha conta › Dados bancários*); com ela aprovada, cadastre em *PIX › Minhas
+chaves*.
+
+Para saber se o PIX já vai aparecer no checkout, rode:
+
+```bash
+npm run check:pix
+```
+
+Ele consulta o Asaas pelas mesmas funções que a página usa e imprime os preços
+configurados. Sai com código 0 quando o PIX está no ar. Nada é alterado na conta.
 
 ### Contato
 

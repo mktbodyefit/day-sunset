@@ -10,9 +10,9 @@
 
 export const checkoutPricing = {
   /** Valor à vista no PIX. */
-  pix: 449.0,
+  pix: 349.0,
   /** Valor no cartão de crédito (à vista ou parcelado). */
-  creditCard: 499.0,
+  creditCard: 349.0,
   /** Número máximo de parcelas sem juros para a compradora. */
   maxInstallments: 3,
 };
@@ -24,7 +24,7 @@ export const checkoutCopy = {
   pixLabel: "PIX",
   pixHint: "Aprovação em segundos",
   cardLabel: "Cartão de crédito",
-  cardHint: `Em até ${checkoutPricing.maxInstallments}x sem juros`,
+  cardHint: `À vista ou em até ${checkoutPricing.maxInstallments}x sem juros`,
 
   secureNote: "Pagamento processado com criptografia pelo Asaas.",
 

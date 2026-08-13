@@ -10,9 +10,9 @@
 
 export const checkoutPricing = {
   /** Valor à vista no PIX. */
-  pix: 349.0,
+  pix: 449.0,
   /** Valor no cartão de crédito (à vista ou parcelado). */
-  creditCard: 349.0,
+  creditCard: 449.0,
   /** Número máximo de parcelas sem juros para a compradora. */
   maxInstallments: 3,
 };

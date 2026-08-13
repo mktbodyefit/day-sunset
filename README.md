@@ -42,12 +42,12 @@ Os valores cobrados ficam em `content/checkout.ts`:
 
 | Campo | Hoje | Uso |
 |-------|------|-----|
-| `checkoutPricing.pix` | R$ 349,00 | Valor à vista no PIX |
-| `checkoutPricing.creditCard` | R$ 349,00 | Valor no cartão |
+| `checkoutPricing.pix` | R$ 449,00 | Valor à vista no PIX |
+| `checkoutPricing.creditCard` | R$ 449,00 | Valor no cartão |
 | `checkoutPricing.maxInstallments` | 3 | Parcelas sem juros |
 
-Os dois métodos custam o mesmo: R$ 349,00 no PIX ou em até 3x sem juros no
-cartão (3x de R$ 116,34 + 2x R$ 116,33 — o resíduo de centavos vai na primeira
+Os dois métodos custam o mesmo: R$ 449,00 no PIX ou em até 3x sem juros no
+cartão (3x de R$ 149,68 + 2x R$ 149,66 — o resíduo de centavos vai na primeira
 parcela, então a soma bate exata).
 
 Ao mudar esses valores, atualize também `ticketPrice`, `ticketPriceOriginal` e

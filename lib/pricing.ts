@@ -42,7 +42,7 @@ export function formatBRL(value: number): string {
  * Parcelas oferecidas no cartão.
  *
  * A divisão trabalha em centavos e o resíduo vai para a PRIMEIRA parcela,
- * que é como as operadoras fazem: 349,00 em 3x vira 116,34 + 116,33 + 116,33.
+ * que é como as operadoras fazem: 449,00 em 3x vira 149,68 + 149,66 + 149,66.
  * A soma bate exatamente com o total — nunca cobra um centavo a mais.
  */
 export function installmentOptions(baseValue = checkoutPricing.creditCard) {

@@ -46,7 +46,7 @@ export const eventData = {
 
   /* ---------------- Comercial / Pré-venda ---------------- */
   /** Valor de pré-venda exibido nos CTAs. */
-  ticketPrice: "R$ 349,00",
+  ticketPrice: "R$ 449,00",
   /** Valor cheio riscado ao lado do preço de pré-venda. */
   ticketPriceOriginal: "R$ 499,00",
   /** Ex.: "12x de R$ 29" — opcional. */

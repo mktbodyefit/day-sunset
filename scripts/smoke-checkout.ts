@@ -76,17 +76,17 @@ test("resolveCharge recusa combinações inválidas em vez de cobrar errado", ()
 
 test("formatBRL usa o formato brasileiro", () => {
   //   é o espaço não-quebrável que o Intl insere depois de "R$"
-  assert.equal(formatBRL(349).replace(/ /g, " "), "R$ 349,00");
-  assert.equal(formatBRL(116.33).replace(/ /g, " "), "R$ 116,33");
+  assert.equal(formatBRL(449).replace(/ /g, " "), "R$ 449,00");
+  assert.equal(formatBRL(149.66).replace(/ /g, " "), "R$ 149,66");
 });
 
-test("349,00 em 3x é 116,34 + 116,33 + 116,33", () => {
-  const tres = installmentOptions(349).find((option) => option.count === 3);
+test("449,00 em 3x é 149,68 + 149,66 + 149,66", () => {
+  const tres = installmentOptions(449).find((option) => option.count === 3);
 
   assert.ok(tres, "3x precisa estar disponível");
-  assert.equal(tres.first, 116.34, "o centavo do resíduo vai na primeira parcela");
-  assert.equal(tres.each, 116.33);
-  assert.equal(tres.total, 349);
+  assert.equal(tres.first, 149.68, "os centavos do resíduo vão na primeira parcela");
+  assert.equal(tres.each, 149.66);
+  assert.equal(tres.total, 449);
 });
 
 test("CPF inválido é rejeitado antes de virar cobrança", () => {
@@ -113,10 +113,10 @@ test("máscara de CPF não deixa passar mais de 11 dígitos", () => {
 // ---------------------------------------------------------------------------
 
 test("95% de desconto deixa a compradora pagando 5% do valor", () => {
-  const pix = applyDiscount(349, 95);
-  assert.equal(pix.final, 17.45);
-  assert.equal(pix.discount, 331.55);
-  assert.equal(pix.final + pix.discount, 349, "as partes somam o total");
+  const pix = applyDiscount(449, 95);
+  assert.equal(pix.final, 22.45);
+  assert.equal(pix.discount, 426.55);
+  assert.equal(pix.final + pix.discount, 449, "as partes somam o total");
 
   // Valor com centavo quebrado: o arredondamento não pode criar nem sumir centavo.
   const quebrado = applyDiscount(99.99, 30);
@@ -131,7 +131,7 @@ test("desconto de 100% seria recusado por ficar abaixo do mínimo do gateway", (
 });
 
 test("desconto que derruba abaixo do mínimo do Asaas é recusado", () => {
-  // 99% de 349 = R$ 3,49, abaixo do piso de R$ 5,00.
+  // 99% de 449 = R$ 4,49, abaixo do piso de R$ 5,00.
   assert.throws(
     () => resolveCharge("PIX", 1, { code: "QUASE", percent: 99 }),
     /abaixo do mínimo/,
@@ -142,9 +142,9 @@ test("desconto que derruba abaixo do mínimo do Asaas é recusado", () => {
 test("resolveCharge com cupom devolve valor final, original e abatimento", () => {
   const charge = resolveCharge("PIX", 1, { code: "DANIELXP", percent: 95 });
 
-  assert.equal(charge.value, 17.45, "é isso que vai para o Asaas");
-  assert.equal(charge.originalValue, 349);
-  assert.equal(charge.discountValue, 331.55);
+  assert.equal(charge.value, 22.45, "é isso que vai para o Asaas");
+  assert.equal(charge.originalValue, 449);
+  assert.equal(charge.discountValue, 426.55);
   assert.equal(charge.couponCode, "DANIELXP");
 });
 

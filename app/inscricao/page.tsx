@@ -13,6 +13,7 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import Footer from "@/components/Footer";
 import OrganicWave from "@/components/graphics/OrganicWave";
 import SunRays from "@/components/graphics/SunRays";
+import MetaPixelAddToCart from "@/components/MetaPixelAddToCart";
 
 export const metadata: Metadata = {
   title: `Garanta sua vaga | ${eventData.name}`,
@@ -44,6 +45,7 @@ export default async function InscricaoPage() {
 
   return (
     <>
+      <MetaPixelAddToCart />
       <header className="bg-offwhite">
         <div className="shell flex items-center justify-between py-6">
           <Link href="/" aria-label={`${eventData.name} — início`}>

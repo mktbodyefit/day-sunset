@@ -4,7 +4,6 @@ import { useId, useState, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import Schedule from "@/components/Schedule";
 import Venue from "@/components/Venue";
-import Audience from "@/components/Audience";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import Event3D from "@/components/Event3D";
@@ -28,11 +27,6 @@ const PANELS: Panel[] = [
     id: "local",
     title: "O lugar",
     render: () => <Venue embedded />,
-  },
-  {
-    id: "para-quem-e",
-    title: "Para quem é?",
-    render: () => <Audience embedded />,
   },
   {
     id: "atmosfera",
@@ -83,7 +77,7 @@ export default function ExploreAccordion() {
           />
           <p className="mt-6 max-w-[42ch] text-[0.9375rem] leading-relaxed text-muted">
             Toque em cada bloco para abrir os detalhes da programação, do
-            espaço, do público e das dúvidas mais comuns.
+            espaço e das dúvidas mais comuns.
           </p>
         </div>
 
